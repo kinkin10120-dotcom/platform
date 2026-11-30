@@ -15,6 +15,7 @@ export interface QuoteDraft {
   items: QuoteLineItem[];
   priceDrafts: Record<number, string>;
   quoteMemo: string;
+  hideTotal?: boolean;
 }
 
 const colRef = collection(db, "quoteDrafts");
@@ -34,6 +35,7 @@ export function listenQuoteDrafts(cb: (drafts: QuoteDraft[]) => void) {
         items: data.items ?? [],
         priceDrafts: data.priceDrafts ?? {},
         quoteMemo: data.quoteMemo ?? "",
+        hideTotal: data.hideTotal === true,
       } as QuoteDraft;
     }));
   });

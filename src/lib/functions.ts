@@ -215,12 +215,12 @@ export interface IssueQuoteItemInput {
   noPrice?: boolean;
 }
 
-export async function issueQuote(quoteId: string, items: IssueQuoteItemInput[], memo: string) {
-  const fn = httpsCallable<{ quoteId: string; items: IssueQuoteItemInput[]; memo: string }, { ok: boolean }>(
+export async function issueQuote(quoteId: string, items: IssueQuoteItemInput[], memo: string, hideTotal?: boolean) {
+  const fn = httpsCallable<{ quoteId: string; items: IssueQuoteItemInput[]; memo: string; hideTotal?: boolean }, { ok: boolean }>(
     functions,
     "issueQuote"
   );
-  const res = await fn({ quoteId, items, memo });
+  const res = await fn({ quoteId, items, memo, hideTotal });
   return res.data;
 }
 
@@ -230,6 +230,7 @@ export interface QuoteViewingResult {
   company?: string;
   items: IssueQuoteItemInput[];
   quoteMemo: string;
+  hideTotal?: boolean;
   quoteStatus: "sent" | "accepted" | "declined" | "expired";
   quoteIssuedAt: number;
   quoteIssuedBy?: string;

@@ -9,6 +9,8 @@ export interface QuoteDocumentData {
   quoteMemo?: string;
   quoteIssuedAt: number;
   quoteIssuedBy?: string;
+  // 품목별 금액은 보여주되 전체 합산액(아래 "합계" 블록) 자체를 뺀다 — 참고용 가견적 등.
+  hideTotal?: boolean;
 }
 
 export default function QuoteDocument({ data }: { data: QuoteDocumentData }) {
@@ -99,22 +101,24 @@ export default function QuoteDocument({ data }: { data: QuoteDocumentData }) {
         </tbody>
       </table>
 
-      <div className="mt-3 flex break-inside-avoid-page justify-end">
-        <div className="w-72 space-y-1 text-sm">
-          {totals.hasKrw && (
-            <div className="flex items-center justify-between border-t-2 border-[#1d1d1f] pt-2 text-base font-bold">
-              <span>{totals.hasUsd ? "합계 (KRW)" : "합계"}{totals.krwVat > 0 ? " (VAT별도)" : ""}</span>
-              <span>{formatMoney(totals.krwSupply, "KRW")}</span>
-            </div>
-          )}
-          {totals.hasUsd && (
-            <div className="flex items-center justify-between border-t-2 border-[#1d1d1f] pt-2 text-base font-bold">
-              <span>{totals.hasKrw ? "합계 (USD)" : "합계"}</span>
-              <span>{formatMoney(totals.usdTotal, "USD")}</span>
-            </div>
-          )}
+      {!data.hideTotal && (
+        <div className="mt-3 flex break-inside-avoid-page justify-end">
+          <div className="w-72 space-y-1 text-sm">
+            {totals.hasKrw && (
+              <div className="flex items-center justify-between border-t-2 border-[#1d1d1f] pt-2 text-base font-bold">
+                <span>{totals.hasUsd ? "합계 (KRW)" : "합계"}{totals.krwVat > 0 ? " (VAT별도)" : ""}</span>
+                <span>{formatMoney(totals.krwSupply, "KRW")}</span>
+              </div>
+            )}
+            {totals.hasUsd && (
+              <div className="flex items-center justify-between border-t-2 border-[#1d1d1f] pt-2 text-base font-bold">
+                <span>{totals.hasKrw ? "합계 (USD)" : "합계"}</span>
+                <span>{formatMoney(totals.usdTotal, "USD")}</span>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {data.quoteMemo && (
         <div className="mt-8 break-inside-avoid-page">

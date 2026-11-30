@@ -73,10 +73,11 @@ export const issueQuote = onCall({ invoker: "public", secrets: [internalNotifySe
     throw new HttpsError("permission-denied", "관리자만 발행할 수 있습니다.");
   }
 
-  const { quoteId, items, memo } = request.data as {
+  const { quoteId, items, memo, hideTotal } = request.data as {
     quoteId?: string;
     items?: { name: string; unitPrice: number; currency: string; quantity: number; unit?: string; vatApplicable?: boolean; imageUrl?: string; noPrice?: boolean }[];
     memo?: string;
+    hideTotal?: boolean;
   };
   if (!quoteId || !items?.length) {
     throw new HttpsError("invalid-argument", "quoteId, items는 필수입니다.");
@@ -90,6 +91,7 @@ export const issueQuote = onCall({ invoker: "public", secrets: [internalNotifySe
   await snap.ref.update({
     quoteItems: items,
     quoteMemo: memo || "",
+    hideTotal: !!hideTotal,
     quoteStatus: "sent",
     quoteIssuedAt: FieldValue.serverTimestamp(),
     quoteIssuedBy: "주식회사 핸디핸드 최형준 대표",
@@ -135,6 +137,7 @@ export const getQuoteForViewing = onCall({ invoker: "public" }, async (request) 
     company: data.company,
     items: data.quoteItems ?? [],
     quoteMemo: data.quoteMemo ?? "",
+    hideTotal: data.hideTotal === true,
     quoteStatus: data.quoteStatus,
     quoteIssuedAt: data.quoteIssuedAt?.toMillis ? data.quoteIssuedAt.toMillis() : data.quoteIssuedAt,
     quoteIssuedBy: data.quoteIssuedBy,

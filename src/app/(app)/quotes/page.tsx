@@ -261,6 +261,10 @@ export default function QuotesPage() {
   // 포커스가 있는 동안만 원본 문자열을 따로 들고 있다가, blur되면 정리한다.
   const [priceDrafts, setPriceDrafts] = useState<Record<number, string>>({});
   const [quoteMemo, setQuoteMemo] = useState("");
+  // 견적서 전체의 합계금액 자체를 안 보여줘야 하는 경우가 있다(예: 참고용 가견적, 품목별
+  // 금액은 보여주되 전체 합산액은 아직 확정이 아니라는 뜻으로). 문서 전체 단위 플래그라
+  // 품목별 "금액 미정"과는 별개다.
+  const [hideTotal, setHideTotal] = useState(false);
   const [issuing, setIssuing] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [addModalOpen, setAddModalOpen] = useState(false);
@@ -301,6 +305,7 @@ export default function QuotesPage() {
   function openIssueEditor(q: QuoteRequest) {
     setQuoteItems(q.quoteItems && q.quoteItems.length > 0 ? q.quoteItems : [emptyLineItem()]);
     setQuoteMemo(q.quoteMemo ?? "");
+    setHideTotal(q.hideTotal ?? false);
     setPriceDrafts({});
     setEditingQuote(true);
   }
@@ -311,7 +316,7 @@ export default function QuotesPage() {
     if (validItems.length === 0) return;
     setIssuing(true);
     try {
-      await issueQuote(selected.id, validItems, quoteMemo.trim());
+      await issueQuote(selected.id, validItems, quoteMemo.trim(), hideTotal);
       setEditingQuote(false);
     } finally {
       setIssuing(false);
@@ -334,7 +339,7 @@ export default function QuotesPage() {
   async function handleResendReminder(q: QuoteRequest) {
     setIssuing(true);
     try {
-      await issueQuote(q.id, q.quoteItems ?? [], q.quoteMemo ?? "");
+      await issueQuote(q.id, q.quoteItems ?? [], q.quoteMemo ?? "", q.hideTotal);
     } finally {
       setIssuing(false);
     }
@@ -409,10 +414,11 @@ export default function QuotesPage() {
                     quoteId: selected.id,
                     name: selected.name,
                     company: selected.company,
-                    items: quoteItems.filter((it) => it.name.trim() && it.unitPrice > 0 && it.quantity > 0),
+                    items: quoteItems.filter(isValidQuoteItem),
                     quoteMemo: quoteMemo,
                     quoteIssuedAt: Date.now(),
                     quoteIssuedBy: "주식회사 핸디핸드 최형준 대표",
+                    hideTotal,
                   }
                 : {
                     quoteId: selected.id,
@@ -422,6 +428,7 @@ export default function QuotesPage() {
                     quoteMemo: selected.quoteMemo,
                     quoteIssuedAt: selected.quoteIssuedAt ?? Date.now(),
                     quoteIssuedBy: selected.quoteIssuedBy,
+                    hideTotal: selected.hideTotal,
                   }
             }
           />
@@ -697,6 +704,17 @@ export default function QuotesPage() {
                     placeholder="견적 조건·비고 (고객에게 노출됩니다)"
                     className="w-full resize-none rounded-xl border border-[#d1d1d6] px-3 py-2 text-xs text-[#1d1d1f] outline-none placeholder:text-[#d1d1d6] focus:border-[#86868b]"
                   />
+                  {/* 품목별 금액은 보여주되 전체 합산액은 아직 확정이 아닐 때 — 문서 맨 아래
+                      "합계" 줄 자체를 뺀다. */}
+                  <label className="flex items-center gap-1.5 text-xs text-[#86868b]">
+                    <input
+                      type="checkbox"
+                      checked={hideTotal}
+                      onChange={(e) => setHideTotal(e.target.checked)}
+                      className="h-3.5 w-3.5 accent-[#1d1d1f]"
+                    />
+                    전체 합계금액 숨기기
+                  </label>
                   <button
                     onClick={() => setPreviewOpen(true)}
                     className="w-full rounded-full border border-[#d1d1d6] py-2 text-xs font-medium text-[#1d1d1f] transition hover:border-[#86868b]"
@@ -941,6 +959,7 @@ function DirectQuoteModal({
   const [items, setItems] = useState<QuoteLineItem[]>(initialDraft?.items?.length ? initialDraft.items : [emptyLineItem()]);
   const [priceDrafts, setPriceDrafts] = useState<Record<number, string>>(initialDraft?.priceDrafts ?? {});
   const [quoteMemo, setQuoteMemo] = useState(initialDraft?.quoteMemo ?? "");
+  const [hideTotal, setHideTotal] = useState(initialDraft?.hideTotal ?? false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -951,7 +970,7 @@ function DirectQuoteModal({
     const id = draftId ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     setSavingDraft(true);
     try {
-      await saveQuoteDraft(id, { name, company, email, phone, items, priceDrafts, quoteMemo });
+      await saveQuoteDraft(id, { name, company, email, phone, items, priceDrafts, quoteMemo, hideTotal });
       setDraftId(id);
       setDraftSavedJustNow(true);
       setTimeout(() => setDraftSavedJustNow(false), 2000);
@@ -979,7 +998,7 @@ function DirectQuoteModal({
         phone: phone.trim() || undefined,
         description: "견적서 바로 만들기로 등록됨",
       });
-      await issueQuote(ref.id, validItems, quoteMemo.trim());
+      await issueQuote(ref.id, validItems, quoteMemo.trim(), hideTotal);
       if (draftId) {
         await deleteQuoteDraft(draftId);
       }
@@ -998,6 +1017,7 @@ function DirectQuoteModal({
         quoteMemo: quoteMemo.trim(),
         quoteStatus: "sent",
         quoteIssuedAt: Date.now(),
+        hideTotal,
       });
     } catch (e: any) {
       setError(e?.message ?? "발행 중 오류가 발생했습니다.");
@@ -1048,6 +1068,7 @@ function DirectQuoteModal({
               items: validItems,
               quoteMemo: quoteMemo.trim(),
               quoteIssuedAt: Date.now(),
+              hideTotal,
             }}
           />
         </PdfPageScaler>
@@ -1111,6 +1132,17 @@ function DirectQuoteModal({
             placeholder="견적 조건·비고 (고객에게 노출됩니다)"
             className="w-full resize-none rounded-xl border border-[#d1d1d6] px-3 py-2 text-xs text-[#1d1d1f] outline-none placeholder:text-[#d1d1d6] focus:border-[#86868b]"
           />
+          {/* 품목별 금액은 보여주되 전체 합산액은 아직 확정이 아닐 때 — 문서 맨 아래
+              "합계" 줄 자체를 뺀다. */}
+          <label className="flex items-center gap-1.5 text-xs text-[#86868b]">
+            <input
+              type="checkbox"
+              checked={hideTotal}
+              onChange={(e) => setHideTotal(e.target.checked)}
+              className="h-3.5 w-3.5 accent-[#1d1d1f]"
+            />
+            전체 합계금액 숨기기
+          </label>
 
           {error && <p className="text-xs text-red-500">{error}</p>}
 

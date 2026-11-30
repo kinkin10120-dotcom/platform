@@ -37,6 +37,8 @@ export interface QuoteRequest {
   hasAttachment?: boolean;
   quoteItems?: QuoteLineItem[];
   quoteMemo?: string;
+  // 품목별 금액은 보여주되 문서 맨 아래 전체 합계금액 줄 자체를 뺀다 — 참고용 가견적 등에 쓴다.
+  hideTotal?: boolean;
   quoteStatus?: FormalQuoteStatus;
   quoteIssuedAt?: number;
   quoteIssuedBy?: string;
@@ -63,6 +65,7 @@ function fromDoc(d: any): QuoteRequest {
     hasAttachment: !!data.hasAttachment,
     quoteItems: data.quoteItems,
     quoteMemo: data.quoteMemo,
+    hideTotal: data.hideTotal === true,
     quoteStatus: data.quoteStatus,
     quoteIssuedAt: data.quoteIssuedAt?.toMillis ? data.quoteIssuedAt.toMillis() : data.quoteIssuedAt,
     quoteIssuedBy: data.quoteIssuedBy,

@@ -184,6 +184,7 @@ export default function QuoteViewPage() {
               quoteMemo: view.quoteMemo,
               quoteIssuedAt: view.quoteIssuedAt,
               quoteIssuedBy: view.quoteIssuedBy,
+              hideTotal: view.hideTotal,
             }}
           />
         </PdfPageScaler>

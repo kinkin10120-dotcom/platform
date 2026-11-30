@@ -212,6 +212,7 @@ export interface IssueQuoteItemInput {
   unit?: string;
   vatApplicable?: boolean;
   imageUrl?: string;
+  noPrice?: boolean;
 }
 
 export async function issueQuote(quoteId: string, items: IssueQuoteItemInput[], memo: string) {

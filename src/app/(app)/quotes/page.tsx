@@ -75,6 +75,10 @@ const FORMAL_QUOTE_STYLE: Record<FormalQuoteStatus, string> = {
 
 const emptyLineItem = (): QuoteLineItem => ({ name: "", unitPrice: 0, currency: "KRW", quantity: 1, unit: "개", vatApplicable: true });
 
+// 금액 협의 전 품목(noPrice)은 단가·수량이 없어도 품명만 있으면 유효하다 — 그 외엔
+// 지금까지처럼 단가·수량이 모두 채워져야 한다.
+const isValidQuoteItem = (it: QuoteLineItem) => !!it.name.trim() && (it.noPrice || (it.unitPrice > 0 && it.quantity > 0));
+
 // 견적 상세 패널의 "견적서 작성"과, 문의 없이 바로 만드는 모달 둘 다에서 쓰는 품목 편집기 —
 // 단가 입력 중(특히 USD 소수점) 커서 처리·통화별 VAT 체크박스 숨김 등 로직이 꽤 있어서
 // 공유 컴포넌트로 뺐다.
@@ -145,63 +149,69 @@ function QuoteItemsEditor({
               placeholder="품명"
               className="min-w-0 flex-1 rounded-lg border border-[#d1d1d6] px-2 py-1.5 text-xs outline-none focus:border-[#86868b]"
             />
-            <input
-              type="text"
-              inputMode="decimal"
-              value={priceDrafts[i] ?? (it.unitPrice ? it.unitPrice.toLocaleString("en-US") : "")}
-              onChange={(e) => {
-                const raw = e.target.value.replace(/[^0-9.]/g, "");
-                setPriceDrafts((prev) => ({ ...prev, [i]: formatAmountInput(raw) }));
-                updateItem(i, { unitPrice: raw === "" || raw === "." ? 0 : Number(raw) });
-              }}
-              onBlur={() => setPriceDrafts((prev) => { const next = { ...prev }; delete next[i]; return next; })}
-              placeholder="단가"
-              className="w-20 rounded-lg border border-[#d1d1d6] px-2 py-1.5 text-xs outline-none focus:border-[#86868b]"
-            />
-            <select
-              value={it.currency}
-              onChange={(e) => {
-                const currency = e.target.value as Currency;
-                // 달러는 해외결제라 부가세 대상이 아니다 — USD로 바꾸면 VAT 별도 체크도 같이 풀어준다.
-                updateItem(i, currency === "USD" ? { currency, vatApplicable: false } : { currency });
-              }}
-              className="rounded-lg border border-[#d1d1d6] px-1 py-1.5 text-xs outline-none focus:border-[#86868b]"
-            >
-              <option value="KRW">KRW</option>
-              <option value="USD">USD</option>
-            </select>
-            <input
-              type="number"
-              value={it.quantity || ""}
-              onChange={(e) => updateItem(i, { quantity: Number(e.target.value) })}
-              placeholder="수량"
-              className="w-14 rounded-lg border border-[#d1d1d6] px-2 py-1.5 text-xs outline-none focus:border-[#86868b]"
-            />
+            {!it.noPrice && (
+              <>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={priceDrafts[i] ?? (it.unitPrice ? it.unitPrice.toLocaleString("en-US") : "")}
+                  onChange={(e) => {
+                    const raw = e.target.value.replace(/[^0-9.]/g, "");
+                    setPriceDrafts((prev) => ({ ...prev, [i]: formatAmountInput(raw) }));
+                    updateItem(i, { unitPrice: raw === "" || raw === "." ? 0 : Number(raw) });
+                  }}
+                  onBlur={() => setPriceDrafts((prev) => { const next = { ...prev }; delete next[i]; return next; })}
+                  placeholder="단가"
+                  className="w-20 rounded-lg border border-[#d1d1d6] px-2 py-1.5 text-xs outline-none focus:border-[#86868b]"
+                />
+                <select
+                  value={it.currency}
+                  onChange={(e) => {
+                    const currency = e.target.value as Currency;
+                    // 달러는 해외결제라 부가세 대상이 아니다 — USD로 바꾸면 VAT 별도 체크도 같이 풀어준다.
+                    updateItem(i, currency === "USD" ? { currency, vatApplicable: false } : { currency });
+                  }}
+                  className="rounded-lg border border-[#d1d1d6] px-1 py-1.5 text-xs outline-none focus:border-[#86868b]"
+                >
+                  <option value="KRW">KRW</option>
+                  <option value="USD">USD</option>
+                </select>
+                <input
+                  type="number"
+                  value={it.quantity || ""}
+                  onChange={(e) => updateItem(i, { quantity: Number(e.target.value) })}
+                  placeholder="수량"
+                  className="w-14 rounded-lg border border-[#d1d1d6] px-2 py-1.5 text-xs outline-none focus:border-[#86868b]"
+                />
+              </>
+            )}
             <button onClick={() => removeItem(i)} className="shrink-0 text-[#d1d1d6] hover:text-red-500">
               <X size={14} />
             </button>
           </div>
-          <div className="flex items-center gap-1.5 px-1">
-            <select
-              value={UNIT_PRESETS.includes(it.unit ?? "") ? it.unit : "__custom"}
-              onChange={(e) => updateItem(i, { unit: e.target.value === "__custom" ? "" : e.target.value })}
-              className="rounded-lg border border-[#d1d1d6] px-1.5 py-1 text-[11px] outline-none focus:border-[#86868b]"
-            >
-              {UNIT_PRESETS.map((u) => (
-                <option key={u} value={u}>{u}</option>
-              ))}
-              <option value="__custom">직접입력</option>
-            </select>
-            {!UNIT_PRESETS.includes(it.unit ?? "") && (
-              <input
-                value={it.unit ?? ""}
-                onChange={(e) => updateItem(i, { unit: e.target.value })}
-                placeholder="단위 직접입력"
-                className="min-w-0 flex-1 rounded-lg border border-[#d1d1d6] px-2 py-1 text-[11px] outline-none focus:border-[#86868b]"
-              />
-            )}
-          </div>
-          {it.currency !== "USD" && (
+          {!it.noPrice && (
+            <div className="flex items-center gap-1.5 px-1">
+              <select
+                value={UNIT_PRESETS.includes(it.unit ?? "") ? it.unit : "__custom"}
+                onChange={(e) => updateItem(i, { unit: e.target.value === "__custom" ? "" : e.target.value })}
+                className="rounded-lg border border-[#d1d1d6] px-1.5 py-1 text-[11px] outline-none focus:border-[#86868b]"
+              >
+                {UNIT_PRESETS.map((u) => (
+                  <option key={u} value={u}>{u}</option>
+                ))}
+                <option value="__custom">직접입력</option>
+              </select>
+              {!UNIT_PRESETS.includes(it.unit ?? "") && (
+                <input
+                  value={it.unit ?? ""}
+                  onChange={(e) => updateItem(i, { unit: e.target.value })}
+                  placeholder="단위 직접입력"
+                  className="min-w-0 flex-1 rounded-lg border border-[#d1d1d6] px-2 py-1 text-[11px] outline-none focus:border-[#86868b]"
+                />
+              )}
+            </div>
+          )}
+          {!it.noPrice && it.currency !== "USD" && (
             <label className="flex items-center gap-1.5 px-1 text-[11px] text-[#86868b]">
               <input
                 type="checkbox"
@@ -212,6 +222,17 @@ function QuoteItemsEditor({
               VAT 별도
             </label>
           )}
+          {/* 아직 금액이 안 정해진 품목(설치비 별도 협의 등)은 단가·수량 입력 자체를 숨기고
+              품명만 문서에 찍히게 한다 — 합계 계산에서도 자동으로 빠진다(unitPrice 0). */}
+          <label className="flex items-center gap-1.5 px-1 text-[11px] text-[#86868b]">
+            <input
+              type="checkbox"
+              checked={it.noPrice ?? false}
+              onChange={(e) => updateItem(i, { noPrice: e.target.checked, ...(e.target.checked ? { unitPrice: 0 } : {}) })}
+              className="h-3 w-3 accent-[#1d1d1f]"
+            />
+            금액 미정 (품명만 표시, 합계 제외)
+          </label>
         </div>
       ))}
       <button
@@ -286,7 +307,7 @@ export default function QuotesPage() {
 
   async function handleIssueQuote() {
     if (!selected) return;
-    const validItems = quoteItems.filter((it) => it.name.trim() && it.unitPrice > 0 && it.quantity > 0);
+    const validItems = quoteItems.filter(isValidQuoteItem);
     if (validItems.length === 0) return;
     setIssuing(true);
     try {
@@ -941,7 +962,7 @@ function DirectQuoteModal({
     }
   }
 
-  const validItems = items.filter((it) => it.name.trim() && it.unitPrice > 0 && it.quantity > 0);
+  const validItems = items.filter(isValidQuoteItem);
 
   // 위 QuotesPage와 같은 이유 — 여기는 문의 없이 바로 만드는 경로라 입력 중인 값을 그대로 쓴다.
   usePrintFileName([company || name, "견적서", validItems.map((it) => it.name).filter(Boolean).join(",")], previewOpen);

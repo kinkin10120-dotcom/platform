@@ -18,6 +18,9 @@ export interface QuoteLineItem {
   unit?: string;
   vatApplicable?: boolean;
   imageUrl?: string;
+  // 금액이 아직 안 정해진 품목(예: "설치비 별도 협의") — 켜두면 단가·수량·VAT는 입력받지
+  // 않고 품명만 문서에 표시하며, 합계 계산에서도 제외된다.
+  noPrice?: boolean;
 }
 
 export interface QuoteRequest {

@@ -74,7 +74,7 @@ export default function QuoteDocument({ data }: { data: QuoteDocumentData }) {
         </thead>
         <tbody>
           {data.items.map((it, i) => (
-            <tr key={i} className="border-b border-[#e5e5e5] align-top">
+            <tr key={i} className="break-inside-avoid-page border-b border-[#e5e5e5] align-top">
               <td className="py-3 pr-2 text-[#86868b]">{i + 1}</td>
               <td className="py-3 pr-2">
                 <div className="flex items-center gap-2.5">
@@ -85,15 +85,21 @@ export default function QuoteDocument({ data }: { data: QuoteDocumentData }) {
                   <span>{it.name}</span>
                 </div>
               </td>
-              <td className="py-3 pr-2 text-right text-[#86868b]">{formatMoney(it.unitPrice, it.currency)}</td>
-              <td className="py-3 pr-2 text-right text-[#86868b]">{it.quantity} {it.unit || "개"}</td>
-              <td className="py-3 pl-2 text-right font-medium">{formatMoney(it.unitPrice * it.quantity, it.currency)}</td>
+              {it.noPrice ? (
+                <td className="py-3 pr-2 text-right whitespace-nowrap text-[#86868b]" colSpan={3}>별도 협의</td>
+              ) : (
+                <>
+                  <td className="py-3 pr-2 text-right whitespace-nowrap text-[#86868b]">{formatMoney(it.unitPrice, it.currency)}</td>
+                  <td className="py-3 pr-2 text-right whitespace-nowrap text-[#86868b]">{it.quantity} {it.unit || "개"}</td>
+                  <td className="py-3 pl-2 text-right whitespace-nowrap font-medium">{formatMoney(it.unitPrice * it.quantity, it.currency)}</td>
+                </>
+              )}
             </tr>
           ))}
         </tbody>
       </table>
 
-      <div className="mt-3 flex justify-end">
+      <div className="mt-3 flex break-inside-avoid-page justify-end">
         <div className="w-72 space-y-1 text-sm">
           {totals.hasKrw && (
             <div className="flex items-center justify-between border-t-2 border-[#1d1d1f] pt-2 text-base font-bold">
@@ -111,13 +117,13 @@ export default function QuoteDocument({ data }: { data: QuoteDocumentData }) {
       </div>
 
       {data.quoteMemo && (
-        <div className="mt-8">
+        <div className="mt-8 break-inside-avoid-page">
           <p className="mb-1.5 text-xs font-semibold text-[#86868b]">견적 조건 · 비고</p>
           <p className="rounded-xl bg-[#f5f5f7] px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap">{data.quoteMemo}</p>
         </div>
       )}
 
-      <div className="mt-auto text-xs text-[#86868b]">
+      <div className="mt-auto break-inside-avoid-page text-xs text-[#86868b]">
         <div className="flex justify-end">
           <div className="w-40 shrink-0 text-center">
             {isHk ? (

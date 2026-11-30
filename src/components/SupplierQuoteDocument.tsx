@@ -89,7 +89,7 @@ export default function SupplierQuoteDocument({
         </thead>
         <tbody>
           {data.items.map((it, i) => (
-            <tr key={it.id} className="border-b border-[#e5e5e5] align-top">
+            <tr key={it.id} className="break-inside-avoid-page border-b border-[#e5e5e5] align-top">
               <td className="whitespace-nowrap py-3 pr-2 text-[#86868b]">{i + 1}</td>
               <td className="py-3 pr-2">
                 <p className="font-medium">{ko ? it.nameKo || it.name : it.name}</p>
@@ -103,7 +103,7 @@ export default function SupplierQuoteDocument({
         </tbody>
       </table>
 
-      <div className="mt-3 flex justify-end">
+      <div className="mt-3 flex break-inside-avoid-page justify-end">
         <div className="w-72 space-y-1 text-sm">
           <div className="flex items-center justify-between border-t-2 border-[#1d1d1f] pt-2 text-base font-bold">
             <span>{L("合计", "합 계")}</span>
@@ -113,13 +113,13 @@ export default function SupplierQuoteDocument({
       </div>
 
       {memo && (
-        <div className="mt-6">
+        <div className="mt-6 break-inside-avoid-page">
           <p className="mb-1.5 text-xs font-semibold text-[#86868b]">{L("备注", "비고")}</p>
           <p className="rounded-xl bg-[#f5f5f7] px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap">{memo}</p>
         </div>
       )}
 
-      <div className="mt-auto text-xs text-[#86868b]">
+      <div className="mt-auto break-inside-avoid-page text-xs text-[#86868b]">
         <div className="mt-3 flex items-end justify-between border-t border-[#e5e5e5] pt-3">
           <p>{L("由 HANDYWORKS 平台生成。", "HANDYWORKS 플랫폼에서 생성되었습니다.")}</p>
           <p>{data.partnerName}</p>

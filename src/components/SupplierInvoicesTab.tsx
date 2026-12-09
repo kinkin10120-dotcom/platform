@@ -2,17 +2,20 @@
 
 import { ChangeEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import { Printer, Upload, Download, RotateCcw, ChevronDown, ChevronUp, Pencil, Plus, Trash2, Check, X } from "lucide-react";
+import { Printer, Upload, Download, RotateCcw, ChevronDown, ChevronUp, Pencil, Plus, Trash2, Check, X, FilePlus } from "lucide-react";
 import {
   listenAllSupplierInvoices,
   markSupplierInvoicePaid,
   unmarkSupplierInvoicePaid,
   updateSupplierInvoiceItems,
 } from "@/lib/firestore/supplierInvoices";
-import { formatSupplierMoney } from "@/lib/firestore/supplierOrders";
+import { listenSupplierOrdersByPartner, formatSupplierMoney } from "@/lib/firestore/supplierOrders";
 import { createNotification } from "@/lib/firestore/notifications";
-import { SupplierInvoice, SupplierInvoiceLineItem, SUPPLIER_INVOICE_STATUS_LABEL } from "@/lib/types";
+import { listenPartners } from "@/lib/firestore/users";
+import { useAuth } from "@/lib/auth-context";
+import { AppUser, SupplierInvoice, SupplierInvoiceLineItem, SupplierOrder, SUPPLIER_INVOICE_STATUS_LABEL } from "@/lib/types";
 import NumberInput from "@/components/NumberInput";
+import SupplierInvoiceForm from "@/components/SupplierInvoiceForm";
 
 const STATUS_STYLE: Record<string, string> = {
   submitted: "bg-amber-50 text-amber-600",
@@ -20,7 +23,9 @@ const STATUS_STYLE: Record<string, string> = {
 };
 
 export default function SupplierInvoicesTab() {
+  const { appUser } = useAuth();
   const [invoices, setInvoices] = useState<SupplierInvoice[]>([]);
+  const [invoicesLoaded, setInvoicesLoaded] = useState(false);
   const [selected, setSelected] = useState<SupplierInvoice | null>(null);
   const [showDone, setShowDone] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -30,7 +35,22 @@ export default function SupplierInvoicesTab() {
   const [editingItems, setEditingItems] = useState<SupplierInvoiceLineItem[] | null>(null);
   const [savingItems, setSavingItems] = useState(false);
 
-  useEffect(() => listenAllSupplierInvoices(setInvoices), []);
+  // 협력사가 바빠서 관리자가 대신 청구서를 만들어둬야 할 때 — 누구 앞으로 만들지부터 고른다.
+  const [creatingFor, setCreatingFor] = useState(false);
+  const [partners, setPartners] = useState<AppUser[]>([]);
+  const [newInvoicePartnerId, setNewInvoicePartnerId] = useState("");
+  const [partnerOrders, setPartnerOrders] = useState<SupplierOrder[]>([]);
+  // 전체 청구서 목록(invoices)은 이미 위에서 구독하고 있으니, 선택된 협력사 것만 걸러
+  // 쓴다 — 리스너를 따로 또 맺지 않는다.
+  const partnerInvoices = invoices.filter((inv) => inv.partnerId === newInvoicePartnerId);
+
+  useEffect(() => listenAllSupplierInvoices((all) => { setInvoices(all); setInvoicesLoaded(true); }), []);
+  useEffect(() => { if (creatingFor) return listenPartners(setPartners); }, [creatingFor]);
+
+  useEffect(() => {
+    if (!newInvoicePartnerId) { setPartnerOrders([]); return; }
+    return listenSupplierOrdersByPartner(newInvoicePartnerId, setPartnerOrders);
+  }, [newInvoicePartnerId]);
 
   useEffect(() => {
     if (!selected) return;
@@ -96,8 +116,61 @@ export default function SupplierInvoicesTab() {
 
   const pending = invoices.filter((i) => i.status === "submitted");
   const done = invoices.filter((i) => i.status === "paid");
+  const newInvoicePartner = partners.find((p) => p.uid === newInvoicePartnerId) ?? null;
+
+  function openCreateFor() {
+    setSelected(null);
+    setNewInvoicePartnerId("");
+    setCreatingFor(true);
+  }
 
   return (
+    <div className="space-y-5">
+      <div className="flex justify-end">
+        <button
+          onClick={openCreateFor}
+          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-[#1d1d1f] px-4 text-sm font-medium text-white transition hover:bg-black"
+        >
+          <FilePlus size={15} /> 청구서 작성 (협력사 대신)
+        </button>
+      </div>
+
+      {creatingFor && (
+        <div className="space-y-4 rounded-3xl bg-white p-5">
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-semibold text-[#1d1d1f]">어느 협력사 앞으로 만들까요?</p>
+            <button onClick={() => setCreatingFor(false)} className="rounded-full p-1.5 text-[#d1d1d6] transition hover:bg-[#f5f5f7] hover:text-[#1d1d1f]">
+              <X size={15} />
+            </button>
+          </div>
+          <select
+            value={newInvoicePartnerId}
+            onChange={(e) => setNewInvoicePartnerId(e.target.value)}
+            className="w-full rounded-xl border border-[#d1d1d6] bg-white px-3 py-2 text-sm text-[#1d1d1f] outline-none focus:border-[#86868b]"
+          >
+            <option value="">협력사 선택</option>
+            {partners.map((p) => <option key={p.uid} value={p.uid}>{p.name} ({p.email})</option>)}
+          </select>
+
+          {newInvoicePartner && appUser && (
+            <SupplierInvoiceForm
+              key={newInvoicePartner.uid}
+              partnerId={newInvoicePartner.uid}
+              partnerName={newInvoicePartner.name}
+              partnerBrandName={newInvoicePartner.brandName}
+              partnerProjectIds={newInvoicePartner.projectIds ?? []}
+              createdByUid={appUser.uid}
+              isZh={false}
+              orders={partnerOrders}
+              invoices={partnerInvoices}
+              invoicesLoaded={invoicesLoaded}
+              onClose={() => setCreatingFor(false)}
+              onCreated={() => setCreatingFor(false)}
+            />
+          )}
+        </div>
+      )}
+
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <div className="space-y-2">
         {pending.length > 0 && <p className="text-xs font-semibold uppercase tracking-wide text-amber-500">제출됨 ({pending.length})</p>}
@@ -268,6 +341,7 @@ export default function SupplierInvoicesTab() {
           {uploadError && <p className="text-xs text-red-500">{uploadError}</p>}
         </div>
       )}
+    </div>
     </div>
   );
 }

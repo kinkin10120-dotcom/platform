@@ -1,24 +1,57 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
+
+type Entry = {
+  /** 한국어 페이지 경로 */
+  ko: string;
+  /** 대응하는 영문 페이지 경로 (없으면 생략) */
+  en?: string;
+  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+  priority: number;
+};
+
+// 색인 대상은 공개 마케팅 페이지만. HANDYWORKS 앱 화면(/(app))·로그인·API는 제외한다.
+const ENTRIES: Entry[] = [
+  { ko: "/", en: "/en", changeFrequency: "weekly", priority: 1 },
+  { ko: "/service", en: "/en/service", changeFrequency: "monthly", priority: 0.9 },
+  { ko: "/about", en: "/en/about", changeFrequency: "monthly", priority: 0.8 },
+  { ko: "/process", en: "/en/process", changeFrequency: "monthly", priority: 0.7 },
+  { ko: "/portfolio", en: "/en/portfolio", changeFrequency: "monthly", priority: 0.7 },
+  { ko: "/ai-analysis", en: "/en/ai-analysis", changeFrequency: "monthly", priority: 0.8 },
+  { ko: "/handyworks", changeFrequency: "monthly", priority: 0.6 },
+  { ko: "/privacy", changeFrequency: "yearly", priority: 0.2 },
+  { ko: "/terms", changeFrequency: "yearly", priority: 0.2 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://handyhand.co.kr";
   const now = new Date();
 
-  return [
-    { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/service`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/process`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/portfolio`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/ai-analysis`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/handyworks`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${base}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${base}/en`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/en/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/en/service`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/en/process`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${base}/en/portfolio`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${base}/en/ai-analysis`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-  ];
+  return ENTRIES.flatMap((entry) => {
+    const languages: Record<string, string> = { ko: `${SITE_URL}${entry.ko}` };
+    if (entry.en) languages.en = `${SITE_URL}${entry.en}`;
+    languages["x-default"] = `${SITE_URL}${entry.ko}`;
+
+    const pages: MetadataRoute.Sitemap = [
+      {
+        url: `${SITE_URL}${entry.ko}`,
+        lastModified: now,
+        changeFrequency: entry.changeFrequency,
+        priority: entry.priority,
+        alternates: { languages },
+      },
+    ];
+
+    if (entry.en) {
+      pages.push({
+        url: `${SITE_URL}${entry.en}`,
+        lastModified: now,
+        changeFrequency: entry.changeFrequency,
+        // 영문 페이지는 한국어 원문의 보조 버전이므로 한 단계 낮춘다.
+        priority: Math.round((entry.priority - 0.1) * 10) / 10,
+        alternates: { languages },
+      });
+    }
+
+    return pages;
+  });
 }

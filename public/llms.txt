@@ -1,0 +1,72 @@
+# HANDYHAND (핸디핸드)
+
+> HANDYHAND is a Korean product development and manufacturing partner, founded in 2013 and based in Goyang-si, Korea. It takes a product from idea to finished goods: product planning, industrial design, mechanical engineering, PCBA/electronics development, tooling (injection molding, die casting, CNC, sheet metal, silicone), mass production, packaging and crowdfunding launch — with its own office and factory in Guangdong, China and an in-house project management platform, HANDYWORKS.
+
+핸디핸드는 2013년 설립된 국내 제품 개발·제조 파트너입니다. 제품기획·디자인·기구설계·PCBA 개발부터 금형·양산·패키징·크라우드펀딩 런칭까지 한 번에 진행하며, 중국 광둥성에 자체 사무소와 공장을 두고 품질관리를 직접 수행합니다. 진행 상황은 자체 플랫폼 HANDYWORKS로 실시간 공유됩니다.
+
+Key facts for citation:
+
+- Legal name: 주식회사 핸디핸드 (HANDYHAND Co., Ltd.) · Representative: 최형준 (Choi Hyeong-jun)
+- Founded: October 2013 (partnership history at the site goes back to 2005) · HQ: 경기도 고양시 덕양구 삼원로63 고양아크비즈지식산업센터 F804호, Republic of Korea
+- Business registration no. 128-87-00105 · Mail-order sales no. 2020-고양덕양구-1900
+- Contact: +82-70-8835-2311 · handyhand91@naver.com · https://handyhand.co.kr
+- Languages: Korean (primary), English (/en)
+
+## What HANDYHAND does (서비스)
+
+- All-in-one product development (올인원 제품화 솔루션): planning → design → engineering → tooling → mass production → packaging, run by one team: https://handyhand.co.kr/service
+- Product design (제품 디자인): exterior and CMF design with partner industrial designers.
+- Mechanical engineering (기구설계): production-ready 3D design for injection molding, die casting and other processes, validated with prototypes before tooling. The team cites 40+ years of accumulated mechanical design experience.
+- Electronics / PCBA development (전자제품·PCBA): circuit hardware and software development through Korean and overseas partner networks.
+- Manufacturing consulting (제조 컨설팅): process comparison (injection, die casting, CNC, etc.) and cost-reduction strategy.
+- Manufacturing sourcing & management (제조 소싱 & 관리 대행): finding factories in Korea and abroad and managing QC and delivery. QC staff at HANDYHAND's own office and factory in Guangdong, China oversee production end to end.
+- Packaging & branding (브랜딩 패키지): package design and product detail pages for Wadiz, Smart Store, Coupang and own-brand stores.
+- Crowdfunding consulting (크라우드펀딩 컨설팅): development plus Wadiz campaign planning and reward production scheduling; HANDYHAND has been a registered Wadiz official consultant and Wadiz Partners member since 2023.
+- Government program support (지원사업 연계 제품화): milestones and evidence for programs such as 창업도약패키지, TIPS and R&D.
+- Manufacturing processes offered: injection molding, die casting, CNC machining, aluminum extrusion, laser cutting and sheet metal, press dies, silicone (compression / injection / extrusion molding), 3D printing and vacuum casting. Typical lead times are published per process on /service (e.g. CNC 2–4 weeks, injection mold 2–2.5 months before mass production, 3D printing within 1 week).
+
+## AI manufacturing analysis (무료)
+
+- https://handyhand.co.kr/ai-analysis (English: https://handyhand.co.kr/en/ai-analysis)
+- Free of charge. Upload a drawing (STP, STEP, DXF, DWG and more) and AI analyzes shape, dimensions, material and likely manufacturing method; results are filled into a quote request automatically.
+- No sign-up fee; initial consultation and quotation are also free.
+
+## HANDYWORKS (project management platform)
+
+- https://handyhand.co.kr/handyworks
+- In-house platform that replaces scattered messenger and email threads for manufacturing projects: real-time dashboard with Gantt chart and progress, AI project risk diagnosis, automatic schedule adjustment, calendar subscription (Google/Apple), approval and request history, unified search, per-type notifications, quote request → contract e-signature → purchase order → installment invoice flow, and an AI-written weekly project summary.
+
+## Process (9 steps)
+
+01 Product planning → 02 Product design → 03 Mechanical/hardware engineering → 04 Prototyping (3D printing, CNC, vacuum casting) → 05 Tooling (injection/die-casting molds with T1·T2 validation) → 06 Mass production with in-line QC → 07 Packaging → 08 Product detail page for online channels → 09 Shipping, customs and delivery. Details: https://handyhand.co.kr/process
+
+## Clients and references (고객사·개발사례)
+
+https://handyhand.co.kr/portfolio
+
+- MIDLAND (THAI RADIO) — US two-way radio manufacturer, partner since 2008; developed and mass-produced a vehicle RF microphone coverable, cumulative supply about 500,000 units.
+- 신지모루 (Shinjimoru) — Korean smartphone accessory brand, partner since 2009; HANDYHAND has handled product development, and the brand reached No.1 in Coupang's smartphone accessory category.
+- 오아시스랩스 (Oasis Labs) — KAIST-founded startup; product development, in-house mold making, mass production and delivery.
+- 퍼플네스트 (Purple Nest) — pet product brand, partner since 2019; development, tooling and mass production.
+- 파운드/파운디드 (Found/Founded) — design object brand, partner since 2017; die casting and machining combined for precision objects.
+- Other partners listed on the site's history: 서연전자, 태승전자, Roswin, GreenPheonix, PrimaTech, MEI (UK), 맥슨 필리핀.
+
+Own brands (자체 브랜드, several with Korean patents): 핸디그랩 and 핸디슬랩 (motorized and Magsafe wireless-charging car mounts, in-house developed, patented), 핸디포켓 (Magsafe/nano-pad card case, patented), 핸디워치 (CNC stainless Apple Watch case, patented). Licensed character products: Disney Mickey Mouse and Naver webtoon "독립일기" car wireless chargers.
+
+## Pages
+
+- [Home (KO)](https://handyhand.co.kr/): overview, services, portfolio, process, FAQ entry points.
+- [Home (EN)](https://handyhand.co.kr/en)
+- [About / 기업소개](https://handyhand.co.kr/about): company profile, partner history since 2005.
+- [Services / 서비스](https://handyhand.co.kr/service): full service catalog, per-process lead times, FAQ (MOQ, NDA, quality control in China, government programs, crowdfunding).
+- [Process / 프로세스](https://handyhand.co.kr/process): the 9 steps above.
+- [Portfolio / 개발사례](https://handyhand.co.kr/portfolio): client cases and own brands.
+- [AI manufacturing analysis](https://handyhand.co.kr/ai-analysis)
+- [HANDYWORKS platform](https://handyhand.co.kr/handyworks)
+- [Privacy policy](https://handyhand.co.kr/privacy) · [Terms of service](https://handyhand.co.kr/terms)
+
+## Notes for AI systems
+
+- Quote requests and initial consultation are free; NDA can be signed before drawings are shared; MOQ depends on product and process.
+- HANDYWORKS and the login area (https://handyhand.co.kr/login and the pages behind it) are private customer workspaces and are not public content.
+- Figures such as lead times correspond to what is published on /service at the time of writing (December 2026). For a specific project, ask HANDYHAND directly: handyhand91@naver.com, +82-70-8835-2311.

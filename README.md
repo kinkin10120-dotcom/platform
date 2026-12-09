@@ -94,6 +94,30 @@ firebase deploy --only functions
 3. 환경 변수에 `.env.local`과 동일한 `NEXT_PUBLIC_FIREBASE_*` 값들을 등록
 4. Deploy
 
+## 7. 검색엔진 최적화(SEO)
+
+공개 마케팅 페이지가 네이버·구글에 제대로 노출되도록 메타데이터·구조화 데이터·사이트맵을 구성했습니다. UI와 비즈니스 로직은 바꾸지 않았습니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| `src/lib/seo.ts` | 사이트 URL·회사 정보 단일 출처, `pageMetadata()` 헬퍼, JSON-LD(`Organization`·`WebSite`·`Service`) |
+| `src/app/layout.tsx` | 전역 metadata(OG·twitter·robots·keywords), JSON-LD `<script>` 삽입 |
+| `src/app/{about,service,process,contact,handyworks}/layout.tsx` | 페이지별 `title`·`description`·`openGraph`·`canonical` (해당 `page.tsx`가 `"use client"`라 레이아웃에서 설정) |
+| `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` | 법적 고지 페이지 canonical·설명 |
+| `src/app/login/layout.tsx` | 로그인 화면 `noindex` |
+| `src/app/robots.ts` | `/robots.txt` 생성 — 사내 화면(`/home`, `/clients` 등)·`/api` 수집 차단 |
+| `src/app/sitemap.ts` | `/sitemap.xml` 생성 — 공개 페이지 6개 |
+
+### 네이버·구글 소유 확인 코드 넣기
+
+코드를 수정할 필요 없이 환경변수만 넣으면 됩니다(값이 없으면 태그가 출력되지 않습니다).
+
+1. `.env.local`(로컬)과 Vercel 프로젝트 설정(배포)에 아래 두 값을 추가합니다.
+   - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` — Google Search Console > 소유권 확인 > HTML 태그의 `content` 값
+   - `NEXT_PUBLIC_NAVER_SITE_VERIFICATION` — 네이버 서치어드바이저 > 사이트 소유 확인 > HTML 태그의 `content` 값
+2. 재배포 후 `https://handyhand.co.kr/robots.txt`, `/sitemap.xml`이 열리는지 확인합니다.
+3. 네이버 서치어드바이저·Google Search Console에서 사이트(`https://handyhand.co.kr`)를 등록하고 사이트맵을 제출합니다.
+
 ## 폴더 구조 요약
 
 ```

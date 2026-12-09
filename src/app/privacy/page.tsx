@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "개인정보처리방침 | HANDYHAND",
+  description:
+    "주식회사 핸디핸드가 수집하는 개인정보의 항목·목적·보유 기간과 정보주체의 열람·정정·삭제 요구 권리를 안내합니다.",
+  path: "/privacy",
+});
+
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-white px-6 py-16">

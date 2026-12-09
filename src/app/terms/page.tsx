@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "이용약관 | HANDYHAND",
+  description:
+    "주식회사 핸디핸드가 제공하는 HandyWorks 서비스의 이용 조건과 절차, 회사와 이용자의 권리·의무 및 책임사항을 안내합니다.",
+  path: "/terms",
+});
+
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-white px-6 py-16">

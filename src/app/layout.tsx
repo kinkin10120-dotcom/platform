@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { HtmlLangSync } from "@/components/HtmlLangSync";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_NAME, SITE_URL, siteJsonLd } from "@/lib/seo";
 
 export const viewport: Viewport = {
   colorScheme: "light",
@@ -12,9 +15,19 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const HOME_TITLE = "HANDYHAND | 아이디어에서 완제품까지";
+const HOME_DESCRIPTION =
+  "제품기획 · 설계 · 개발 · 금형 · 양산을 한 번에. 2013년 설립 이후 수백 개의 제품을 함께해온 제조 파트너 핸디핸드입니다.";
+
+// 사이트 검증 메타태그 — 환경변수가 설정된 경우에만 출력된다(미설정 시 태그 자체가 없다).
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined;
+const naverVerification = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION || undefined;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://handyhand.co.kr"),
-  title: "HANDYHAND | 아이디어에서 완제품까지",
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
   icons: {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
@@ -22,18 +35,40 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "black",
   },
-  description: "제품기획 · 설계 · 개발 · 금형 · 양산을 한 번에. 2013년 설립 이후 수백 개의 제품을 함께해온 제조 파트너 핸디핸드입니다.",
+  // 검색 로봇 기본값 — 색인 허용. 비공개 경로(/login, HANDYWORKS 앱 화면)는 각자 noindex로 덮어쓴다.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: {
+    google: googleVerification,
+    other: naverVerification ? { "naver-site-verification": naverVerification } : {},
+  },
+  // 홈("/")의 canonical·hreflang. 다른 페이지는 각자 pageMetadata()로 자신의 값으로 덮어쓴다.
+  alternates: {
+    canonical: "/",
+    languages: { ko: "/", en: "/en", "x-default": "/" },
+  },
   openGraph: {
-    title: "HANDYHAND | 아이디어에서 완제품까지",
-    description: "제품기획 · 설계 · 개발 · 금형 · 양산을 한 번에. 2013년 설립 이후 수백 개의 제품을 함께해온 제조 파트너 핸디핸드입니다.",
-    url: "https://handyhand.co.kr",
-    siteName: "HANDYHAND",
-    images: [{ url: "/og-image.png", width: 1080, height: 1080 }],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    images: [{ url: "/og-image.png", width: 1080, height: 1080, alt: HOME_TITLE }],
+    locale: "ko_KR",
+    alternateLocale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "HANDYHAND | 아이디어에서 완제품까지",
+    title: HOME_TITLE,
     description: "제품기획 · 설계 · 개발 · 금형 · 양산을 한 번에.",
     images: ["/og-image.png"],
   },
@@ -44,6 +79,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko">
       <body>
+        <JsonLd data={siteJsonLd()} />
+        <HtmlLangSync />
         {gaId && <GoogleAnalytics gaId={gaId} />}
         <AuthProvider>{children}</AuthProvider>
       </body>

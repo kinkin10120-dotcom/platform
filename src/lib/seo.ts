@@ -263,6 +263,64 @@ export function siteJsonLd(): Record<string, unknown> {
   };
 }
 
+/**
+ * 페이지 단위 구조화 데이터 — 공정 랜딩 페이지(/process/*)가 쓰는 Service·FAQPage·BreadcrumbList.
+ * 사이트 단위(Organization·WebSite·Service 카탈로그)는 layout.tsx의 siteJsonLd()가 담당하고,
+ * 여기서는 그 Organization을 @id로 참조해 중복 선언하지 않는다.
+ */
+export function serviceJsonLd({
+  name,
+  serviceType,
+  description,
+  path,
+}: {
+  name: string;
+  serviceType: string;
+  description: string;
+  path: string;
+}): Record<string, unknown> {
+  return {
+    "@type": "Service",
+    "@id": `${SITE_URL}${path}#service`,
+    name,
+    serviceType,
+    description,
+    url: `${SITE_URL}${path}`,
+    provider: { "@id": ORGANIZATION_ID },
+    areaServed: { "@type": "Country", name: "South Korea" },
+    availableLanguage: ["ko", "en"],
+  };
+}
+
+/** FAQPage 구조화 데이터. 화면에 보이는 FAQ와 질문·답변 문구가 같아야 한다. */
+export function faqPageJsonLd(
+  faqs: { q: string; a: string }[],
+  path: string,
+): Record<string, unknown> {
+  return {
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}${path}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+}
+
+/** BreadcrumbList 구조화 데이터. path는 사이트 루트 기준 경로("/"는 홈). */
+export function breadcrumbJsonLd(items: { name: string; path: string }[]): Record<string, unknown> {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path === "/" ? "" : item.path}`,
+    })),
+  };
+}
+
 /** `<script type="application/ld+json">` 안에 넣을 문자열. `</script>`로 조기 종료되지 않도록 `<`를 이스케이프한다. */
 export function serializeJsonLd(data: Record<string, unknown>): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");

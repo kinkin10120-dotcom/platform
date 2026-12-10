@@ -17,6 +17,7 @@ import {
   Mail,
   ChevronDown,
   Languages,
+  ArrowRight,
 } from "lucide-react";
 import { QuoteModal } from "@/components/QuoteModal";
 import { ContactModal } from "@/components/ContactModal";
@@ -112,6 +113,21 @@ const STEPS = [
     category: "production",
   },
 ];
+
+const TOPIC_GUIDES = [
+  {
+    href: "/process/injection-molding",
+    title: "사출 금형",
+    question: "소량과 양산은 언제 나뉘나요?",
+    desc: "수량별 금형 선택, 수축률·공차 기준, 금형 수명과 납기",
+  },
+  {
+    href: "/process/die-casting",
+    title: "다이캐스팅",
+    question: "알루미늄과 아연 중 무엇을 골라야 하나요?",
+    desc: "합금 선택, 톤수 산정, 후가공 원가 구조",
+  },
+] as const;
 
 const CATEGORY_COLOR: Record<string, { bg: string; icon: string; label: string; badge: string }> = {
   development: { bg: "bg-[#1d1d1f]", icon: "text-[#F1CE00]", label: "제품개발", badge: "bg-[#F1CE00]/15 text-[#8a6d00]" },
@@ -342,6 +358,41 @@ export default function ProcessPage() {
             );
           })}
         </div>
+        </div>
+      </section>
+
+      {/* 공정별 상세 가이드 — STEP 05 금형 제작의 판단 기준을 질문형 페이지로 분리했다 */}
+      <section className="bg-[#f5f5f7] px-5 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#1d1d1f]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F1CE00]" />
+            Process Guides
+          </p>
+          <h2 className="mb-3 text-3xl font-bold text-[#1d1d1f] sm:text-4xl">공정별 판단 기준</h2>
+          <p className="mb-8 text-sm leading-relaxed text-[#86868b] sm:text-base">
+            금형을 앞두고 있다면, 수량과 재질에 따른 기준을 먼저 확인하세요.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            {TOPIC_GUIDES.map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="group flex flex-col justify-between rounded-2xl border border-black/5 bg-white p-6 transition hover:border-black/10 sm:rounded-3xl sm:p-8"
+              >
+                <div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[#86868b]">{guide.title}</p>
+                  <h3 className="mb-2 text-lg font-bold leading-snug text-[#1d1d1f]">
+                    {guide.question}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#86868b]">{guide.desc}</p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1d1d1f]">
+                  기준 보기
+                  <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

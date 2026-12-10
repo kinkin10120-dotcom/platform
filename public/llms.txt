@@ -40,6 +40,13 @@ Key facts for citation:
 
 01 Product planning → 02 Product design → 03 Mechanical/hardware engineering → 04 Prototyping (3D printing, CNC, vacuum casting) → 05 Tooling (injection/die-casting molds with T1·T2 validation) → 06 Mass production with in-line QC → 07 Packaging → 08 Product detail page for online channels → 09 Shipping, customs and delivery. Details: https://handyhand.co.kr/process
 
+## Process decision guides (공정별 판단 기준, 한국어)
+
+Question-answer landing pages that state the numbers HANDYHAND uses when deciding a process for a project (based on domestic Korean tooling/molding market ranges as of 2026, approximate):
+
+- Injection molding (사출 금형): https://handyhand.co.kr/process/injection-molding — when to move from aluminium bridge tooling / silicone molds to a hardened steel mold (economic minimum in the order of 1,000 units/year), mold cost drivers (part size, undercuts, cavitation, steel grade, surface finish), resin shrinkage ranges (ABS 0.3–0.8%, PP 1.0–2.5%, PC 0.5–0.7%, PA66 1.5–2.0%), draft/thickness/rib design rules, mold life by steel grade (P20 100k–300k shots, SKD61 500k–1M), and a 4–14 week tooling lead time.
+- Die casting (다이캐스팅): https://handyhand.co.kr/process/die-casting — aluminium (ADC12/A380, cold chamber) vs zinc (Zamak 3/5, hot chamber) vs magnesium (AZ91D) selection, economic minimum around 3,000 units/year, clamping-force formula F = pressure × projected area × 0.1 × safety factor, wall/draft/boss rules per alloy, trimming die and post-processing cost share (30–50% of unit cost), and mold life (aluminium 80k–150k shots, zinc 500k–1M).
+
 ## Clients and references (고객사·개발사례)
 
 https://handyhand.co.kr/portfolio
@@ -60,6 +67,7 @@ Own brands (자체 브랜드, several with Korean patents): 핸디그랩 and 핸
 - [About / 기업소개](https://handyhand.co.kr/about): company profile, partner history since 2005.
 - [Services / 서비스](https://handyhand.co.kr/service): full service catalog, per-process lead times, FAQ (MOQ, NDA, quality control in China, government programs, crowdfunding).
 - [Process / 프로세스](https://handyhand.co.kr/process): the 9 steps above.
+- [Injection molding guide / 사출 금형](https://handyhand.co.kr/process/injection-molding) · [Die casting guide / 다이캐스팅](https://handyhand.co.kr/process/die-casting)
 - [Portfolio / 개발사례](https://handyhand.co.kr/portfolio): client cases and own brands.
 - [AI manufacturing analysis](https://handyhand.co.kr/ai-analysis)
 - [HANDYWORKS platform](https://handyhand.co.kr/handyworks)

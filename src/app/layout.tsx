@@ -22,7 +22,7 @@ const HOME_DESCRIPTION =
 // 사이트 검증 메타태그 — 검증 토큰은 공개 값이므로 저장소에 기본값으로 두고,
 // Vercel 환경변수가 있으면 그것으로 덮어쓴다(토큰을 바꿀 때 재배포 없이 교체 가능).
 const NAVER_SITE_VERIFICATION = "470e2ad7cad0371edc676ef8cfead8fbfa09ca5d";
-const GOOGLE_SITE_VERIFICATION = "";
+const GOOGLE_SITE_VERIFICATION = "miU2HZEczDjxB5hNcS668jWoxS7nCGupwEVS_l_BD1M";
 
 const googleVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || GOOGLE_SITE_VERIFICATION || undefined;

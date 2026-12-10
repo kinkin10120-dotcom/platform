@@ -38,6 +38,7 @@ const DATA: ProcessLandingData = {
   eyebrow: "CNC Machining",
   h1: "CNC 가공, 3축과 5축은 언제 나뉘나요?",
   heroImage: "/process-cnc.jpg",
+  heroAlt: "CNC 선삭 가공 중인 금속 부품 — 3축·5축 CNC 기계가공",
   heroSub:
     "축을 하나 올리면 시간당 단가가 두 배 가까이 뜁니다. 형상이 5축을 요구하는지부터 보면 답이 빨리 나옵니다.",
   answer:

@@ -66,6 +66,8 @@ export type ProcessLandingData = {
   eyebrow: string;
   h1: string;
   heroImage: string;
+  /** 히어로 사진 설명. 없으면 장식 이미지로 보고 빈 alt를 준다. */
+  heroAlt?: string;
   heroSub: string;
   answer: string;
   answerPoints: string[];
@@ -299,7 +301,7 @@ export default function ProcessLanding({ data }: { data: ProcessLandingData }) {
       {/* 히어로 */}
       <section className="relative flex min-h-[58vh] flex-col items-center justify-center overflow-hidden bg-[#1d1d1f] px-6 pb-28 pt-40 text-center sm:min-h-[60vh] sm:pb-32">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={data.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-90" />
+        <img src={data.heroImage} alt={data.heroAlt ?? ""} className="absolute inset-0 h-full w-full object-cover opacity-90" />
         <div
           className="pointer-events-none absolute inset-0"
           style={{

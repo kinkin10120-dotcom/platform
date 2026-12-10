@@ -17,7 +17,7 @@ const NAV_LINKS = [
 ];
 
 const CASES = [
-  { client: "MIDLAND", category: "미국 무전기 업체", desc: "2008년부터 파트너십을 이어와 부품공급을 하는 미국 무전기 전문업체입니다. 차량용 RF 마이크 카버티블을 개발부터 양산까지 전담해 공급했고, 누적 500만 개+ 생산했습니다.", tag: "B2B · 설계 · 양산", images: ["/portfolio-midland.png"] },
+  { client: "MIDLAND", category: "미국 무전기 업체", desc: "2008년부터 파트너십을 이어와 부품공급을 하는 미국 무전기 전문업체입니다. 차량용 RF 마이크 카버티블을 개발부터 양산까지 전담해 공급했고, 누적 50만 개+ 생산했습니다.", tag: "B2B · 설계 · 양산", images: ["/portfolio-midland.png"] },
   { client: "신지모루", category: "스마트폰 액세서리", desc: "2009년부터 함께해온 국내 상위 스마트폰 액세서리 브랜드로, 제품 개발 업무를 전담하였습니다. 쿠팡 스마트폰 액세서리 카테고리 1위를 달성했고, 액세서리를 넘어 전자제품 공급까지 협업 범위를 넓혀가고 있습니다.", tag: "B2B · 개발 · 양산", images: ["/portfolio-shinjimoru-2.png","/portfolio-shinjimoru-3.png","/portfolio-shinjimoru-4.png","/portfolio-shinjimoru-5.png","/portfolio-shinjimoru-6.png","/portfolio-shinjimoru-7.png","/portfolio-shinjimoru-8.png","/portfolio-shinjimoru-9.png","/portfolio-shinjimoru-10.png","/portfolio-shinjimoru-11.png","/portfolio-shinjimoru-12.png","/portfolio-shinjimoru-13.png"] },
   { client: "오아시스랩스", category: "KAIST 출신 스타트업", desc: "KAIST 출신 스타트업으로, 제품 개발과 제품 양산을 진행했습니다. 핸디핸드가 직접 금형을 제작하고 양산·납품까지 전 과정을 책임졌습니다.", tag: "B2B · 스타트업", images: ["/portfolio-oasis.png"] },
   { client: "퍼플네스트", category: "반려동물 용품", desc: "반려동물 용품 브랜드로 2019년부터 파트너십을 맺고 있습니다. 제품 개발 업무를 전담하며 금형 제작부터 양산까지 함께 진행하고 있습니다.", tag: "B2B · 개발 · 양산", images: ["/portfolio-purplenest-1.png", "/portfolio-purplenest-2.png", "/portfolio-purplenest-3.png"] },

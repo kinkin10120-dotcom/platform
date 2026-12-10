@@ -46,12 +46,14 @@ Question-answer landing pages that state the numbers HANDYHAND uses when decidin
 
 - Injection molding (사출 금형): https://handyhand.co.kr/process/injection-molding — when to move from aluminium bridge tooling / silicone molds to a hardened steel mold (economic minimum in the order of 1,000 units/year), mold cost drivers (part size, undercuts, cavitation, steel grade, surface finish), resin shrinkage ranges (ABS 0.3–0.8%, PP 1.0–2.5%, PC 0.5–0.7%, PA66 1.5–2.0%), draft/thickness/rib design rules, mold life by steel grade (P20 100k–300k shots, SKD61 500k–1M), and a 4–14 week tooling lead time.
 - Die casting (다이캐스팅): https://handyhand.co.kr/process/die-casting — aluminium (ADC12/A380, cold chamber) vs zinc (Zamak 3/5, hot chamber) vs magnesium (AZ91D) selection, economic minimum around 3,000 units/year, clamping-force formula F = pressure × projected area × 0.1 × safety factor, wall/draft/boss rules per alloy, trimming die and post-processing cost share (30–50% of unit cost), and mold life (aluminium 80k–150k shots, zinc 500k–1M).
+- Silicone mold / vacuum casting (실리콘 금형·진공주형): https://handyhand.co.kr/process/silicone-mold — the 10–100 unit window (optimum 10–50), RTV mold life (simple shapes 25–50 parts, complex/undercut 15–25, HTV 100–300) and the moulds-needed calculation (quantity ÷ mold life), cost build-up (master 100k–500k KRW, silicone mold 200k–800k KRW, casting 30k–150k KRW per part), urethane resin grades, shrinkage 0.2–0.5%, design rules, how it differs from LSR silicone injection, and a 5–10 day lead time.
+- CNC machining (CNC 가공): https://handyhand.co.kr/process/cnc-machining — when 3-axis is enough and when 5-axis is needed (complex surfaces, 5-sided, single setup), tolerances (general ±0.1, commercial ±0.05, precision ±0.02, high precision ±0.01) and their cost multiplier (1.8–2.5×), machining-time multipliers by material (stainless 3.5–5.5×, titanium 6–10× aluminium), machine rates (3-axis 40k–80k KRW/h, 5-axis 80k–150k KRW/h), setup dilution by quantity (1 pc 100% → 100 pcs 30–40%), drawing red flags, and a 1–4 week lead time.
 
 ## Clients and references (고객사·개발사례)
 
 https://handyhand.co.kr/portfolio
 
-- MIDLAND (THAI RADIO) — US two-way radio manufacturer, partner since 2008; developed and mass-produced a vehicle RF microphone coverable, cumulative supply about 500,000 units.
+- MIDLAND (THAI RADIO) — US two-way radio manufacturer, partner since 2008; developed and mass-produced a vehicle RF microphone coverable, cumulative production over 5 million units.
 - 신지모루 (Shinjimoru) — Korean smartphone accessory brand, partner since 2009; HANDYHAND has handled product development, and the brand reached No.1 in Coupang's smartphone accessory category.
 - 오아시스랩스 (Oasis Labs) — KAIST-founded startup; product development, in-house mold making, mass production and delivery.
 - 퍼플네스트 (Purple Nest) — pet product brand, partner since 2019; development, tooling and mass production.
@@ -67,7 +69,7 @@ Own brands (자체 브랜드, several with Korean patents): 핸디그랩 and 핸
 - [About / 기업소개](https://handyhand.co.kr/about): company profile, partner history since 2005.
 - [Services / 서비스](https://handyhand.co.kr/service): full service catalog, per-process lead times, FAQ (MOQ, NDA, quality control in China, government programs, crowdfunding).
 - [Process / 프로세스](https://handyhand.co.kr/process): the 9 steps above.
-- [Injection molding guide / 사출 금형](https://handyhand.co.kr/process/injection-molding) · [Die casting guide / 다이캐스팅](https://handyhand.co.kr/process/die-casting)
+- [Injection molding guide / 사출 금형](https://handyhand.co.kr/process/injection-molding) · [Die casting guide / 다이캐스팅](https://handyhand.co.kr/process/die-casting) · [Silicone mold guide / 실리콘 금형](https://handyhand.co.kr/process/silicone-mold) · [CNC machining guide / CNC 가공](https://handyhand.co.kr/process/cnc-machining)
 - [Portfolio / 개발사례](https://handyhand.co.kr/portfolio): client cases and own brands.
 - [AI manufacturing analysis](https://handyhand.co.kr/ai-analysis)
 - [HANDYWORKS platform](https://handyhand.co.kr/handyworks)

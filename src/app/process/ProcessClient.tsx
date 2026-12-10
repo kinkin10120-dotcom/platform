@@ -127,6 +127,18 @@ const TOPIC_GUIDES = [
     question: "알루미늄과 아연 중 무엇을 골라야 하나요?",
     desc: "합금 선택, 톤수 산정, 후가공 원가 구조",
   },
+  {
+    href: "/process/silicone-mold",
+    title: "실리콘 금형",
+    question: "몇 개까지가 한계인가요?",
+    desc: "10~100개 구간, 몰드 수명, 진공주형 단가 구조",
+  },
+  {
+    href: "/process/cnc-machining",
+    title: "CNC 가공",
+    question: "3축과 5축은 언제 나뉘나요?",
+    desc: "축 선택, 재질별 가공시간, 공차별 비용",
+  },
 ] as const;
 
 const CATEGORY_COLOR: Record<string, { bg: string; icon: string; label: string; badge: string }> = {
@@ -370,7 +382,7 @@ export default function ProcessPage() {
           </p>
           <h2 className="mb-3 text-3xl font-bold text-[#1d1d1f] sm:text-4xl">공정별 판단 기준</h2>
           <p className="mb-8 text-sm leading-relaxed text-[#86868b] sm:text-base">
-            금형을 앞두고 있다면, 수량과 재질에 따른 기준을 먼저 확인하세요.
+            금형이나 가공을 앞두고 있다면, 수량과 재질에 따른 기준을 먼저 확인하세요.
           </p>
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
             {TOPIC_GUIDES.map((guide) => (

@@ -19,6 +19,8 @@ const ENTRIES: Entry[] = [
   // 공정별 GEO 상세 페이지(한국어 전용). 질문형 검색·AI 답변 인용을 노리는 진입 페이지다.
   { ko: "/process/injection-molding", changeFrequency: "monthly", priority: 0.7 },
   { ko: "/process/die-casting", changeFrequency: "monthly", priority: 0.7 },
+  { ko: "/process/silicone-mold", changeFrequency: "monthly", priority: 0.7 },
+  { ko: "/process/cnc-machining", changeFrequency: "monthly", priority: 0.7 },
   { ko: "/portfolio", en: "/en/portfolio", changeFrequency: "monthly", priority: 0.7 },
   { ko: "/ai-analysis", en: "/en/ai-analysis", changeFrequency: "monthly", priority: 0.8 },
   { ko: "/handyworks", changeFrequency: "monthly", priority: 0.6 },

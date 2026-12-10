@@ -50,12 +50,24 @@ type StepsBlock = {
   note?: string;
 };
 
-export type LandingBlock = TableBlock | CardsBlock | StepsBlock;
+/** 본문 중간 이미지 블록. 실물 사진이나 코드로 그린 도해를 넣는다. */
+type ImageBlock = {
+  kind: "image";
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  items: { src: string; alt: string; caption: string }[];
+  note?: string;
+};
+
+export type LandingBlock = TableBlock | CardsBlock | StepsBlock | ImageBlock;
 
 export type ProcessLandingData = {
   eyebrow: string;
   h1: string;
   heroImage: string;
+  /** 히어로 사진 설명. 없으면 장식 이미지로 보고 빈 alt를 준다. */
+  heroAlt?: string;
   heroSub: string;
   answer: string;
   answerPoints: string[];
@@ -133,6 +145,36 @@ function CardsBlockView({ block }: { block: CardsBlock }) {
           <h3 className="mb-2 text-base font-bold text-[#1d1d1f]">{item.title}</h3>
           <p className="text-sm leading-relaxed text-[#4a4a4c]">{item.body}</p>
         </div>
+      ))}
+    </div>
+  );
+}
+
+function ImagesBlockView({ block }: { block: ImageBlock }) {
+  const cols =
+    block.items.length === 1
+      ? "grid-cols-1"
+      : block.items.length === 2
+        ? "grid-cols-1 sm:grid-cols-2"
+        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+
+  return (
+    <div className={`grid gap-4 ${cols}`}>
+      {block.items.map((item) => (
+        <figure key={item.src} className="m-0">
+          <div className="overflow-hidden rounded-2xl border border-black/5 bg-[#f5f5f7] sm:rounded-3xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+          <figcaption className="mt-3 px-1 text-xs leading-relaxed text-[#86868b] sm:text-[13px]">
+            {item.caption}
+          </figcaption>
+        </figure>
       ))}
     </div>
   );
@@ -259,7 +301,7 @@ export default function ProcessLanding({ data }: { data: ProcessLandingData }) {
       {/* 히어로 */}
       <section className="relative flex min-h-[58vh] flex-col items-center justify-center overflow-hidden bg-[#1d1d1f] px-6 pb-28 pt-40 text-center sm:min-h-[60vh] sm:pb-32">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={data.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-90" />
+        <img src={data.heroImage} alt={data.heroAlt ?? ""} className="absolute inset-0 h-full w-full object-cover opacity-90" />
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -309,6 +351,7 @@ export default function ProcessLanding({ data }: { data: ProcessLandingData }) {
             {block.kind === "table" && <TableBlockView block={block} />}
             {block.kind === "cards" && <CardsBlockView block={block} />}
             {block.kind === "steps" && <StepsBlockView block={block} />}
+            {block.kind === "image" && <ImagesBlockView block={block} />}
             {"note" in block && block.note && block.kind !== "table" && (
               <p className="mt-4 text-xs leading-relaxed text-[#86868b]">{block.note}</p>
             )}

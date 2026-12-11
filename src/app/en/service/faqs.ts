@@ -27,7 +27,7 @@ export const FAQS = [
   },
   {
     q: "How is quality managed for production in China?",
-    a: "Our own QC staff at HANDYHAND's office and factory in Guangdong, China oversee the entire production process directly. Progress is shared in real time through the HANDYWORKS platform.",
+    a: "Our own QC staff, based at HANDYHAND's office in Guangdong, China, directly oversee the entire production process at partner factories. Progress is shared in real time through the HANDYWORKS platform.",
   },
   {
     q: "Can this be tied to government programs like the Startup Growth Package or TIPS?",

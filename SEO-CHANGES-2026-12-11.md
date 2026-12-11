@@ -90,6 +90,19 @@ Next.js App Router. `page.tsx`가 `"use client"`라도 **첫 로딩은 서버에
 2. KR/EN 히어로·"Start to finish" 문구가 원하시는 톤인지 (존댓말/격식 유지했습니다).
 3. 영문 공정 페이지 4개 — 숫자가 KR 원문과 일치하는지 한 번 더 봐주시면 좋습니다(제가 직접 다시 대조했지만, 금액·공차 등 숫자는 사람이 한 번 더 보는 게 안전합니다).
 
+## 추가 수정: "자체 공장" → "자체 사무소 + 파트너 공장 관리" 표현 정정
+
+작업 중 사이트 안에 중국 광둥 생산 현장을 설명하는 표현이 두 갈래로 갈려 있는 걸 발견했습니다 — 일부는 "자체 사무소와 공장"(소유처럼 보이는 표현), 일부는 "파트너 공장을 직접 관리"(관리처럼 보이는 표현). 여쭤보니 실제로는 **"자체 사무소 + 파트너 공장을 직접 관리"** 구조가 맞다고 확인해주셔서, 아래 6곳을 전부 이 기준으로 통일했습니다(제가 이번에 새로 쓴 문구 5곳 + 피클이 이미 써둔 기존 문구 2곳 포함):
+
+- `src/app/page.tsx` — KR 메인 히어로 서브카피
+- `src/app/en/page.tsx` — EN 히어로 서브카피, "Start to finish" 섹션 서브카피
+- `src/app/en/layout.tsx` — EN meta description
+- `src/app/service/faqs.ts`, `src/app/en/service/faqs.ts` — "해외(중국) 생산 시 품질관리는?" FAQ 답변(화면 + FAQPage JSON-LD 공통, 기존 피클 작성분)
+- `src/lib/seo.ts` — Organization 설명, "제조 소싱 & 관리 대행" 서비스 설명(사이트 전역 JSON-LD, 기존 피클 작성분)
+- `public/llms.txt` — 상단 요약(KR/EN), "제조 소싱 & 관리 대행" 항목
+
+새로 만든 영문 공정 페이지(예: silicone-mold)는 처음부터 "our partner factory in Guangdong, China"로 정확히 썼어서 수정하지 않았습니다. `src/components/ProcessLanding.tsx`의 기존 신뢰요소 섹션("중국 광둥 생산 라인을 직접 관리하며")도 이미 정확한 표현이라 그대로 뒀습니다.
+
 ## 변경된 파일 목록
 
 ```

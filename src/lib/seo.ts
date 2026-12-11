@@ -134,7 +134,7 @@ const SERVICE_CATALOG: { name: string; description: string; category: string }[]
   {
     name: "제조 소싱 & 관리 대행",
     description:
-      "국내외 협력 공장을 직접 발굴하고 품질 검수와 납기 조율까지 전담합니다. 중국 광둥성 자체 사무소·공장에서 QC 담당자가 생산 전 과정을 관리합니다.",
+      "국내외 협력 공장을 직접 발굴하고 품질 검수와 납기 조율까지 전담합니다. 중국 광둥성 자체 사무소의 QC 담당자가 파트너 공장의 생산 전 과정을 관리합니다.",
     category: "금형·양산·소싱",
   },
   {
@@ -181,7 +181,7 @@ export function siteJsonLd(): Record<string, unknown> {
         },
         image: `${SITE_URL}${OG_IMAGE.url}`,
         description:
-          "2013년 설립된 국내 제품 개발·제조 파트너. 제품기획·디자인·기구설계·PCBA 개발부터 금형·양산·브랜딩까지 원스톱으로 진행하며, 중국 광둥성에 자체 사무소와 공장을 두고 품질관리를 직접 수행한다.",
+          "2013년 설립된 국내 제품 개발·제조 파트너. 제품기획·디자인·기구설계·PCBA 개발부터 금형·양산·브랜딩까지 원스톱으로 진행하며, 중국 광둥성에 자체 사무소를 두고 파트너 공장의 품질관리를 직접 수행한다.",
         foundingDate: COMPANY.foundingDate,
         founder: { "@type": "Person", name: COMPANY.representative },
         taxID: COMPANY.businessNumber,

@@ -303,7 +303,7 @@ export default function RootPage() {
             <span className="text-white/50">혼자 해결하지<br className="sm:hidden" /> 않아도 됩니다.</span>
           </h1>
           <p className="mb-5 max-w-lg text-sm leading-relaxed text-white/50 sm:mb-6 sm:text-lg">
-            기획·설계는 한국에서, 양산은 중국 광둥성 자체 사무소·공장에서. 한 팀이 처음부터 끝까지 책임집니다.
+            기획·설계는 한국에서, 양산은 중국 광둥성 자체 사무소가 파트너 공장을 직접 관리하며 진행합니다. 한 팀이 처음부터 끝까지 책임집니다.
           </p>
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 sm:mb-10">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F1CE00]" />

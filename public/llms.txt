@@ -1,8 +1,8 @@
 # HANDYHAND (핸디핸드)
 
-> HANDYHAND is a Korean product development and manufacturing partner, founded in 2013 and based in Goyang-si, Korea. Design, engineering and product planning happen at the Korea team; mass production runs at HANDYHAND's own office and factory in Guangdong, China — one team covers the product from idea to finished goods: product planning, industrial design, mechanical engineering, PCBA/electronics development, tooling (injection molding, die casting, CNC, sheet metal, silicone), mass production, packaging and crowdfunding launch, tracked on an in-house project management platform, HANDYWORKS.
+> HANDYHAND is a Korean product development and manufacturing partner, founded in 2013 and based in Goyang-si, Korea. Design, engineering and product planning happen at the Korea team; mass production runs through partner factories in Guangdong, China, directly managed by HANDYHAND's own on-site office — one team covers the product from idea to finished goods: product planning, industrial design, mechanical engineering, PCBA/electronics development, tooling (injection molding, die casting, CNC, sheet metal, silicone), mass production, packaging and crowdfunding launch, tracked on an in-house project management platform, HANDYWORKS.
 
-핸디핸드는 2013년 설립된 국내 제품 개발·제조 파트너입니다. 제품기획·디자인·기구설계·PCBA 개발부터 금형·양산·패키징·크라우드펀딩 런칭까지 한 번에 진행하며, 중국 광둥성에 자체 사무소와 공장을 두고 품질관리를 직접 수행합니다. 진행 상황은 자체 플랫폼 HANDYWORKS로 실시간 공유됩니다.
+핸디핸드는 2013년 설립된 국내 제품 개발·제조 파트너입니다. 제품기획·디자인·기구설계·PCBA 개발부터 금형·양산·패키징·크라우드펀딩 런칭까지 한 번에 진행하며, 중국 광둥성에 자체 사무소를 두고 파트너 공장의 품질관리를 직접 수행합니다. 진행 상황은 자체 플랫폼 HANDYWORKS로 실시간 공유됩니다.
 
 Key facts for citation:
 
@@ -19,7 +19,7 @@ Key facts for citation:
 - Mechanical engineering (기구설계): production-ready 3D design for injection molding, die casting and other processes, validated with prototypes before tooling. The team cites 40+ years of accumulated mechanical design experience.
 - Electronics / PCBA development (전자제품·PCBA): circuit hardware and software development through Korean and overseas partner networks.
 - Manufacturing consulting (제조 컨설팅): process comparison (injection, die casting, CNC, etc.) and cost-reduction strategy.
-- Manufacturing sourcing & management (제조 소싱 & 관리 대행): finding factories in Korea and abroad and managing QC and delivery. QC staff at HANDYHAND's own office and factory in Guangdong, China oversee production end to end.
+- Manufacturing sourcing & management (제조 소싱 & 관리 대행): finding factories in Korea and abroad and managing QC and delivery. QC staff at HANDYHAND's own office in Guangdong, China oversee production at partner factories end to end.
 - Packaging & branding (브랜딩 패키지): package design and product detail pages for Wadiz, Smart Store, Coupang and own-brand stores.
 - Crowdfunding consulting (크라우드펀딩 컨설팅): development plus Wadiz campaign planning and reward production scheduling; HANDYHAND has been a registered Wadiz official consultant and Wadiz Partners member since 2023.
 - Government program support (지원사업 연계 제품화): milestones and evidence for programs such as 창업도약패키지, TIPS and R&D.

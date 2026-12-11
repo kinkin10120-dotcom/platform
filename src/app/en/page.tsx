@@ -282,7 +282,7 @@ export default function EnglishRootPage() {
             <span className="text-white/50">you don&apos;t have to do it<br className="sm:hidden" /> alone anymore.</span>
           </h1>
           <p className="mb-5 max-w-lg text-sm leading-relaxed text-white/50 sm:mb-6 sm:text-lg">
-            Design and engineering in Korea, mass production at our own office and factory in Guangdong, China — one team handles your product start to finish.
+            Design and engineering in Korea, mass production through partner factories in Guangdong, China directly managed by our own on-site office — one team handles your product start to finish.
           </p>
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 sm:mb-10">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F1CE00]" />
@@ -397,7 +397,7 @@ export default function EnglishRootPage() {
                 Services
               </p>
               <h2 className="text-3xl font-bold text-white sm:text-4xl">Start to finish.</h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/50 sm:text-base">Our Korea-based team plans and engineers your product,<br className="sm:hidden" /> then runs production at our own office and factory in Guangdong, China — one team, start to finish.</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/50 sm:text-base">Our Korea-based team plans and engineers your product,<br className="sm:hidden" /> then our own office in Guangdong, China directly manages production at partner factories — one team, start to finish.</p>
             </div>
             <Link
               href="/en/service"

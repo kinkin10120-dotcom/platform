@@ -318,8 +318,12 @@ export default function ProcessLanding({ data }: { data: ProcessLandingData }) {
         </div>
       </section>
 
-      {/* 한 줄 답 (Answer Box) */}
-      <section className="px-5 sm:px-6">
+      {/* 한 줄 답 (Answer Box) — 바로 위 히어로 섹션이 position:relative라 "포지션 걸린
+          요소" 레이어에서 그려진다. 이 카드는 static이라 더 먼저 그려지는 레이어에 속해서,
+          DOM 순서상 뒤에 있어도(겹치는 부분에서) 히어로 밑에 깔려 버렸다 — 위쪽 글자 한 줄이
+          히어로 배경에 가려 보이던 원인. relative(+z-10)로 같은 레이어로 올려 DOM 순서대로
+          히어로 위에 그려지게 한다. */}
+      <section className="relative z-10 px-5 sm:px-6">
         <div className="mx-auto -mt-16 max-w-4xl rounded-3xl border border-black/5 bg-white p-6 shadow-[0_10px_40px_-14px_rgba(0,0,0,0.18)] sm:-mt-20 sm:p-9">
           <Eyebrow>한 줄 답</Eyebrow>
           <p className="text-[17px] font-semibold leading-relaxed text-[#1d1d1f] sm:text-xl">{data.answer}</p>

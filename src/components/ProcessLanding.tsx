@@ -72,6 +72,8 @@ export type ProcessLandingData = {
   heroSub: string;
   answer: string;
   answerPoints: string[];
+  /** 한 줄 답 카드 바로 아래에 눈에 띄게 붙는 견적 조건 안내. 모든 공정 페이지가 같은 문구를 쓴다. */
+  disclaimer?: string;
   blocks: LandingBlock[];
   faqTitle: string;
   faq: { q: string; a: string }[];
@@ -335,6 +337,16 @@ export default function ProcessLanding({ data }: { data: ProcessLandingData }) {
             ))}
           </ul>
         </div>
+        {data.disclaimer && (
+          <div className="mx-auto mt-3 max-w-4xl rounded-2xl border border-[#F1CE00]/50 bg-[#FFF8E1] px-5 py-4 sm:px-6">
+            <p className="flex flex-col gap-1.5 text-[13px] leading-relaxed text-[#1d1d1f] sm:flex-row sm:items-start sm:gap-2.5 sm:text-sm">
+              <span className="inline-flex w-fit shrink-0 items-center rounded-full bg-[#F1CE00] px-2.5 py-0.5 text-[11px] font-bold text-black">
+                안내
+              </span>
+              <span className="font-semibold">{data.disclaimer}</span>
+            </p>
+          </div>
+        )}
       </section>
 
       {/* 판단 기준 블록 */}

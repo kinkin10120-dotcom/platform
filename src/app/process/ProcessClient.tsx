@@ -132,7 +132,7 @@ const TOPIC_GUIDES = [
     href: "/process/silicone-mold",
     title: "실리콘 금형",
     question: "몇 개까지가 한계인가요?",
-    desc: "10~100개 구간, 몰드 수명, 진공주형 단가 구조",
+    desc: "3~20개 구간, 몰드 수명, 진공주형 비용 구조",
   },
   {
     href: "/process/cnc-machining",

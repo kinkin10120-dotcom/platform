@@ -14,11 +14,11 @@ const PATH = "/en/process/injection-molding";
 const FAQ = [
   {
     q: "We only need about 500 units a year — do we really need a steel mold?",
-    a: "No. Steel molds only make economic sense above roughly 1,000 units/year. Below that, we recommend validating form and fit first with an aluminum prototype mold (₩2M–8M, 2–4 weeks) or a silicone mold, then moving to a steel mold once mass production is confirmed — a common two-stage approach.",
+    a: "No. Steel molds only make economic sense above roughly 1,000 units/year. Below that, we recommend validating form and fit first with an aluminum prototype mold (2–4 weeks) or a silicone mold, then moving to a steel mold once mass production is confirmed — a common two-stage approach.",
   },
   {
     q: "How much does a mold usually cost?",
-    a: "Based on the part's largest dimension, for a single cavity in general-grade steel with no undercuts: under 100mm runs roughly ₩5M–15M, 100–300mm runs ₩15M–40M, and over 300mm starts above ₩40M (rough 2026 South Korea range). Undercuts, cavity count, steel grade, and surface finish add to this.",
+    a: "The part's largest dimension is the first thing that moves mold cost. For a single cavity in general-grade steel with no undercuts, treating 100mm and under as the baseline, 100–300mm runs roughly twice that and over 300mm goes further still. Undercuts, cavity count, steel grade and surface finish add on top, so the actual figure is set once we have the drawing and the volume.",
   },
   {
     q: "Can mold-making and mass production both finish within 4 weeks?",
@@ -44,10 +44,12 @@ const DATA: ProcessLandingData = {
     "At 1,000+ units a year, go with a steel mold; below that, an aluminum prototype mold or silicone mold is more economical.",
   answerPoints: [
     "Steel mold break-even: roughly 1,000 units/year",
-    "Under 1,000 units: aluminum prototype mold, ₩2M–8M, 2–4 weeks to build",
-    "Baseline mold cost: up to 100mm — ₩5M–15M; over 300mm — ₩40M+",
+    "Under 1,000 units: aluminum prototype mold, 2–4 weeks to build",
+    "Mold cost baseline: 100mm and under = 1×, 100–300mm ≈ 2×, over 300mm further still",
     "Lead time: mold 4–14 weeks + trial shots/revisions 1–3 weeks",
   ],
+  disclaimer:
+    "Detailed quotes and conditions vary by product depending on material, size, quantity, geometry and post-processing.",
   blocks: [
     {
       kind: "table",
@@ -55,16 +57,16 @@ const DATA: ProcessLandingData = {
       title: "Which Mold Fits Which Volume Range?",
       intro:
         "Annual volume decides the method, because mold cost divided by volume — the per-unit mold amortization — is what drives unit price.",
-      columns: ["Annual Volume", "Recommended Method", "Mold Cost (approx.)", "Lead Time", "Key Consideration"],
+      columns: ["Annual Volume", "Recommended Method", "Mold Cost Level", "Lead Time", "Key Consideration"],
       rows: [
-        ["1–100 units", "3D printing / vacuum casting (silicone mold)", "Hundreds of thousands to a few million KRW", "1–3 weeks", "Form/fit validation, display or investor samples"],
-        ["100–1,000 units", "Aluminum prototype mold (QDM)", "₩2M–8M", "2–4 weeks", "Good for testing resin and color changes"],
-        ["1,000–10,000 units", "Steel mold, 1 cavity (P20-class)", "₩5M–15M (under 100mm)", "4–6 weeks", "Mold amortization starts showing up in unit price"],
+        ["1–100 units", "3D printing / vacuum casting (silicone mold)", "Low", "1–3 weeks", "Form/fit validation, display or investor samples"],
+        ["100–1,000 units", "Aluminum prototype mold (QDM)", "Low–medium", "2–4 weeks", "Good for testing resin and color changes"],
+        ["1,000–10,000 units", "Steel mold, 1 cavity (P20-class)", "Medium (100mm baseline)", "4–6 weeks", "Mold amortization starts showing up in unit price"],
         ["10,000–100,000 units", "Steel mold, 2–4 cavities", "1.5–3× baseline", "6–10 weeks", "Doubling cavities roughly 1.5–1.8× the mold cost"],
         ["100,000+ units", "High-durability steel (SKD61 or better)", "Baseline +5–10%", "8–14 weeks", "Target life = target volume × 1.5 safety factor"],
       ],
       note:
-        "Mold costs reflect typical 2026 South Korean small/mid-size tooling-shop ranges (1 cavity, general steel, no undercuts). Larger parts push mold cost up even at the same volume; a firm quote should be based on 3D data compared across 2–3 shops.",
+        "Mold cost levels above are relative, set against a 1-cavity, general-steel, no-undercut baseline. Larger parts push mold cost up even at the same volume; a firm quote should be based on 3D data compared across 2–3 shops.",
     },
     {
       kind: "cards",
@@ -75,11 +77,11 @@ const DATA: ProcessLandingData = {
       items: [
         {
           title: "Part's largest dimension",
-          body: "Under 100mm: ₩5M–15M. 100–300mm: ₩15M–40M. Over 300mm: ₩40M+. The mold base — steel plus machined area — is over half the total cost.",
+          body: "Under 100mm is the baseline; 100–300mm runs roughly twice that and over 300mm goes further. The mold base — steel plus machined area — is over half the total cost, so size translates almost directly into mold price.",
         },
         {
           title: "Number of undercuts",
-          body: "Each side hole or hook needs a slide core (₩1M–3M), a lifter (₩0.8M–2M), or an angled pin (₩0.3M–1M). Four or more undercuts can push mold cost up 1.5× or more.",
+          body: "Each side hole or hook needs a slide core (the largest adder), then a lifter, then an angled pin. Four or more undercuts can push mold cost up 1.5× or more.",
         },
         {
           title: "Cavity count",
@@ -91,11 +93,11 @@ const DATA: ProcessLandingData = {
         },
         {
           title: "Structure & surface",
-          body: "3-plate mold +30–60%, hot runner +₩3M–15M, texture/high-gloss (SPI) finish +₩1M–5M, conformal cooling +₩3M–10M.",
+          body: "3-plate mold +30–60%. Hot runner and conformal cooling each add close to half the base mold cost, while texture/high-gloss (SPI) upgrades add less. With all three stacked, mold cost can nearly double.",
         },
         {
           title: "Design changes that lower cost",
-          body: "Converting an undercut to a snap-fit assembly feature can save roughly ₩2M in mold cost and around ₩30 per shot in unit cost. Dropping wall thickness from 4mm to 2mm can cut cycle time by 30–40%.",
+          body: "Converting an undercut to a snap-fit assembly feature drops the slide core and moves mold cost down a tier, and shaves tens of won per shot off unit cost. Dropping wall thickness from 4mm to 2mm can cut cycle time by 30–40%.",
         },
       ],
     },

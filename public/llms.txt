@@ -1,6 +1,6 @@
 # HANDYHAND (핸디핸드)
 
-> HANDYHAND is a Korean product development and manufacturing partner, founded in 2013 and based in Goyang-si, Korea. It takes a product from idea to finished goods: product planning, industrial design, mechanical engineering, PCBA/electronics development, tooling (injection molding, die casting, CNC, sheet metal, silicone), mass production, packaging and crowdfunding launch — with its own office and factory in Guangdong, China and an in-house project management platform, HANDYWORKS.
+> HANDYHAND is a Korean product development and manufacturing partner, founded in 2013 and based in Goyang-si, Korea. Design, engineering and product planning happen at the Korea team; mass production runs at HANDYHAND's own office and factory in Guangdong, China — one team covers the product from idea to finished goods: product planning, industrial design, mechanical engineering, PCBA/electronics development, tooling (injection molding, die casting, CNC, sheet metal, silicone), mass production, packaging and crowdfunding launch, tracked on an in-house project management platform, HANDYWORKS.
 
 핸디핸드는 2013년 설립된 국내 제품 개발·제조 파트너입니다. 제품기획·디자인·기구설계·PCBA 개발부터 금형·양산·패키징·크라우드펀딩 런칭까지 한 번에 진행하며, 중국 광둥성에 자체 사무소와 공장을 두고 품질관리를 직접 수행합니다. 진행 상황은 자체 플랫폼 HANDYWORKS로 실시간 공유됩니다.
 
@@ -69,7 +69,7 @@ Own brands (자체 브랜드, several with Korean patents): 핸디그랩 and 핸
 - [About / 기업소개](https://handyhand.co.kr/about): company profile, partner history since 2005.
 - [Services / 서비스](https://handyhand.co.kr/service): full service catalog, per-process lead times, FAQ (MOQ, NDA, quality control in China, government programs, crowdfunding).
 - [Process / 프로세스](https://handyhand.co.kr/process): the 9 steps above.
-- [Injection molding guide / 사출 금형](https://handyhand.co.kr/process/injection-molding) · [Die casting guide / 다이캐스팅](https://handyhand.co.kr/process/die-casting) · [Silicone mold guide / 실리콘 금형](https://handyhand.co.kr/process/silicone-mold) · [CNC machining guide / CNC 가공](https://handyhand.co.kr/process/cnc-machining)
+- [Injection molding guide / 사출 금형](https://handyhand.co.kr/process/injection-molding) ([EN](https://handyhand.co.kr/en/process/injection-molding)) · [Die casting guide / 다이캐스팅](https://handyhand.co.kr/process/die-casting) ([EN](https://handyhand.co.kr/en/process/die-casting)) · [Silicone mold guide / 실리콘 금형](https://handyhand.co.kr/process/silicone-mold) ([EN](https://handyhand.co.kr/en/process/silicone-mold)) · [CNC machining guide / CNC 가공](https://handyhand.co.kr/process/cnc-machining) ([EN](https://handyhand.co.kr/en/process/cnc-machining))
 - [Portfolio / 개발사례](https://handyhand.co.kr/portfolio): client cases and own brands.
 - [AI manufacturing analysis](https://handyhand.co.kr/ai-analysis)
 - [HANDYWORKS platform](https://handyhand.co.kr/handyworks)

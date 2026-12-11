@@ -254,6 +254,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "연간 1,000개를 기준으로 강금형과 알루미늄 시금형을 나눕니다. 수량별 금형비, 언더컷·캐비티 가산, 재질별 수축률, 공차·구배 설계 기준, 금형 수명과 납기까지 사출 금형 발주 전 실무 기준을 정리했습니다.",
   path: PATH,
+  alternatePath: "/en/process/injection-molding",
 });
 
 const jsonLd = {

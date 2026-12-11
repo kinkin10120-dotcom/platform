@@ -306,6 +306,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "복잡 곡면·5면 가공은 5축, 평면·포켓은 3축입니다. 축별 공차와 시간당 단가, 재질별 가공시간 배수(스테인리스 3.5~5.5배), 공차 등급별 비용 배수, 수량별 셋업 분산 단가, 도면 위험 신호와 1~4주 납기까지 정리했습니다.",
   path: PATH,
+  alternatePath: "/en/process/cnc-machining",
 });
 
 const jsonLd = {

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "HANDYHAND | From Idea to Finished Product",
   description:
-    "HANDYHAND is a Korean product development and manufacturing partner since 2013 — product planning, industrial design, mechanical engineering, mold making and mass production, with our own office and factory in Guangdong, China.",
+    "HANDYHAND designs and engineers products in Korea, then mass-produces them at our own office and factory in Guangdong, China — one team, start to finish, since 2013.",
   path: "/en",
   alternatePath: "/",
 });

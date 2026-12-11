@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ServiceClient from "./ServiceClient";
-import { pageMetadata } from "@/lib/seo";
+import { FAQS } from "./faqs";
+import { JsonLd } from "@/components/JsonLd";
+import { faqPageJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services | HANDYHAND",
@@ -10,6 +12,14 @@ export const metadata: Metadata = pageMetadata({
   alternatePath: "/service",
 });
 
+// FAQS mirrors the FAQ visible on-screen in ServiceClient.tsx, so the text never drifts apart.
+const faqJsonLd = faqPageJsonLd(FAQS, "/en/service");
+
 export default function ServicePage() {
-  return <ServiceClient />;
+  return (
+    <>
+      <JsonLd data={faqJsonLd} />
+      <ServiceClient />
+    </>
+  );
 }

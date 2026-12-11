@@ -180,7 +180,7 @@ export default function PortfolioPage() {
                 onClick={() => setSelectedCase(item)}
                 className="flex h-full flex-col overflow-hidden rounded-2xl bg-white text-left transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgba(0,0,0,0.15)] sm:rounded-3xl"
               >
-                <PortfolioImageSlider images={item.images} alt={`${item.client} ${item.category}`.trim()} />
+                <PortfolioImageSlider images={item.images} alt={`${item.client} ${item.category}`.trim()} lang="en" />
                 {/* Card height is already matched per grid row, but shorter descriptions left
                     all the slack as blank space below the text — centering distributes it evenly. */}
                 <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
@@ -217,7 +217,7 @@ export default function PortfolioPage() {
                 className="flex h-full flex-col overflow-hidden rounded-2xl bg-[#f5f5f7] text-left transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgba(0,0,0,0.15)] sm:rounded-3xl"
               >
                 <div className="relative">
-                  <PortfolioImageSlider images={item.images} alt={`HANDYHAND in-house brand ${item.name}`} />
+                  <PortfolioImageSlider images={item.images} alt={`HANDYHAND in-house brand ${item.name}`} lang="en" />
                   {item.patented && (
                     <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1 rounded-full bg-[#1d1d1f] px-2.5 py-1 text-[10px] font-semibold text-white shadow-sm">
                       <BadgeCheck size={12} className="text-[#F1CE00]" />

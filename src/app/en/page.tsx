@@ -21,111 +21,59 @@ import { Landmark, Rocket, Megaphone, RefreshCw, FlaskConical, Factory, Menu, X,
 // 함께 넘겨 서버 프롬프트 언어까지 바꾼다 — functions/src/../route.ts의 lang 분기와
 // 반드시 짝을 맞춰 유지할 것).
 
-function AnimatedExperienceStat() {
-  const target = 40;
-  const [display, setDisplay] = useState(0);
+/**
+ * Stat counters — the initial HTML must already contain the final value, or non-JS
+ * crawlers read it as 0 (GEO). Instead of counting up from 0 in display state, we just
+ * fade the already-final number in on scroll, so the visible text never changes.
+ */
+function useRevealOnScroll() {
   const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const duration = 1100;
-    const intervalMs = duration / target;
-    let current = 0;
-    let timer: ReturnType<typeof setInterval>;
-
+    const el = ref.current;
+    if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          setVisible(true);
           observer.disconnect();
-          timer = setInterval(() => {
-            current += 1;
-            setDisplay(current);
-            if (current >= target) clearInterval(timer);
-          }, intervalMs);
         }
       },
       { threshold: 0.5 }
     );
-    if (ref.current) observer.observe(ref.current);
-    return () => { observer.disconnect(); clearInterval(timer); };
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
+  return { ref, visible };
+}
+
+function AnimatedExperienceStat() {
+  const { ref, visible } = useRevealOnScroll();
   return (
-    <div ref={ref}>
-      <p className="text-xl font-bold text-white sm:text-4xl">{display < target ? display : `${target}+ yrs`}</p>
+    <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100" : "opacity-0 translate-y-2"}`}>
+      <p className="text-xl font-bold text-white sm:text-4xl">40+ yrs</p>
       <p className="mt-1 text-[10px] uppercase tracking-widest text-white/30 sm:text-xs">Product Dev. Experience</p>
     </div>
   );
 }
 
 function AnimatedProductStat() {
-  const target = 300;
-  const steps = 50;
-  const [display, setDisplay] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const duration = 1100;
-    const intervalMs = duration / steps;
-    let current = 0;
-    let timer: ReturnType<typeof setInterval>;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          observer.disconnect();
-          timer = setInterval(() => {
-            current += 1;
-            const value = Math.min(target, Math.round((current / steps) * target));
-            setDisplay(value);
-            if (current >= steps) clearInterval(timer);
-          }, intervalMs);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => { observer.disconnect(); clearInterval(timer); };
-  }, []);
-
+  const { ref, visible } = useRevealOnScroll();
   return (
-    <div ref={ref}>
-      <p className="text-xl font-bold text-white sm:text-4xl">{display < target ? display : `${target}+`}</p>
+    <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100" : "opacity-0 translate-y-2"}`}>
+      <p className="text-xl font-bold text-white sm:text-4xl">300+</p>
       <p className="mt-1 text-[10px] uppercase tracking-widest text-white/30 sm:text-xs">Products Developed</p>
     </div>
   );
 }
 
 function AnimatedPartnerStat() {
-  const target = 30;
-  const [display, setDisplay] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const duration = 1100;
-    const intervalMs = duration / target;
-    let current = 0;
-    let timer: ReturnType<typeof setInterval>;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          observer.disconnect();
-          timer = setInterval(() => {
-            current += 1;
-            setDisplay(current);
-            if (current >= target) clearInterval(timer);
-          }, intervalMs);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => { observer.disconnect(); clearInterval(timer); };
-  }, []);
-
+  const { ref, visible } = useRevealOnScroll();
   return (
-    <div ref={ref}>
-      <p className="text-xl font-bold text-white sm:text-4xl">{display < target ? display : `${target}+`}</p>
+    <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100" : "opacity-0 translate-y-2"}`}>
+      <p className="text-xl font-bold text-white sm:text-4xl">30+</p>
       <p className="mt-1 text-[10px] uppercase tracking-widest text-white/30 sm:text-xs">Partner Brands, KR &amp; Abroad</p>
     </div>
   );
@@ -172,42 +120,6 @@ function Reveal({
       }}
     >
       {children}
-    </div>
-  );
-}
-
-function AiAnalysisMobileIntro({ onCadOpen, onQuoteOpen }: { onCadOpen: () => void; onQuoteOpen: () => void }) {
-  return (
-    <div>
-      <p className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#1d1d1f]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#F1CE00]" />
-        AI Analysis · Free
-      </p>
-      <h2 className="mb-6 text-3xl font-bold leading-tight text-[#1d1d1f]">
-        Upload a drawing and AI<br />analyzes how to manufacture it
-      </h2>
-      <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-black/5 bg-[#f5f5f7] px-3 py-1.5">
-        <span className="h-1.5 w-1.5 rounded-full bg-green-500"></span>
-        <span className="text-xs font-medium text-[#4a4a4c]">1,200+ files analyzed so far · Free</span>
-      </div>
-      <p className="mb-8 text-sm leading-relaxed text-[#86868b] sm:text-base">
-        Try it free before requesting a quote.<br className="sm:hidden" /> Results are linked to your quote request automatically.
-      </p>
-      <div className="flex flex-wrap items-center gap-4">
-        <button
-          onClick={onCadOpen}
-          className="inline-flex items-center gap-2 rounded-full bg-[#1d1d1f] px-7 py-3 text-sm font-semibold text-white transition hover:bg-black"
-        >
-          Start Free Analysis →
-        </button>
-        <Link href="/en/ai-analysis" className="text-sm font-medium text-[#1d1d1f]/70 transition hover:text-[#1d1d1f]">
-          Learn More →
-        </Link>
-      </div>
-
-      <div className="mt-10">
-        <ScaledAiDemo onCta={onQuoteOpen} lang="en" />
-      </div>
     </div>
   );
 }
@@ -370,7 +282,7 @@ export default function EnglishRootPage() {
             <span className="text-white/50">you don&apos;t have to do it<br className="sm:hidden" /> alone anymore.</span>
           </h1>
           <p className="mb-5 max-w-lg text-sm leading-relaxed text-white/50 sm:mb-6 sm:text-lg">
-            The most reliable way to turn an idea into a real product.
+            Design and engineering in Korea, mass production at our own office and factory in Guangdong, China — one team handles your product start to finish.
           </p>
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 sm:mb-10">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F1CE00]" />
@@ -438,8 +350,9 @@ export default function EnglishRootPage() {
         </div>
       </section>
 
-      {/* Marquee */}
-      <div className="overflow-hidden border-y border-white/10 bg-black py-5">
+      {/* Marquee — purely decorative (scrolling animation) and repeats the real "Services"
+          section content below, so it's excluded from screen reader / crawler text extraction. */}
+      <div aria-hidden="true" className="overflow-hidden border-y border-white/10 bg-black py-5">
         <div className="animate-marquee flex items-center">
           {[...Array(5)].map((_, i) =>
             ["Product Planning", "Engineering", "Tooling", "Manufacturing", "Branding", "Crowdfunding", "OEM · ODM", "Landing Page Design", "AI Analysis", "All-in-One Solution", "Wadiz Launch Support", "Gov't Program Support"].map((item, idx) => (
@@ -484,7 +397,7 @@ export default function EnglishRootPage() {
                 Services
               </p>
               <h2 className="text-3xl font-bold text-white sm:text-4xl">Start to finish.</h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/50 sm:text-base">Everything you need, from planning<br className="sm:hidden" /> to a finished product — all with HANDYHAND.</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/50 sm:text-base">Our Korea-based team plans and engineers your product,<br className="sm:hidden" /> then runs production at our own office and factory in Guangdong, China — one team, start to finish.</p>
             </div>
             <Link
               href="/en/service"
@@ -522,8 +435,8 @@ export default function EnglishRootPage() {
         </div>
       </section>
 
-      {/* Marquee (reverse) */}
-      <div className="overflow-hidden border-y border-white/10 bg-black py-5">
+      {/* Marquee (reverse) — decorative, same as above */}
+      <div aria-hidden="true" className="overflow-hidden border-y border-white/10 bg-black py-5">
         <div className="animate-marquee-reverse flex items-center">
           {[...Array(5)].map((_, i) =>
             ["Product Planning", "Engineering", "Tooling", "Manufacturing", "Branding", "Crowdfunding", "OEM · ODM", "Landing Page Design", "AI Analysis", "All-in-One Solution", "Wadiz Launch Support", "Gov't Program Support"].map((item, idx) => (
@@ -551,7 +464,7 @@ export default function EnglishRootPage() {
         />
         <div className="relative mx-auto max-w-6xl">
           <div className="grid gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-0 lg:items-center">
-            <Reveal className="hidden lg:block lg:pr-20">
+            <Reveal className="lg:pr-20">
               <p className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#1d1d1f]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F1CE00]" />
                 AI Analysis · Free
@@ -606,12 +519,9 @@ export default function EnglishRootPage() {
               </div>
             </Reveal>
 
-            {/* Mobile: animation, then intro */}
-            <div className="lg:hidden">
-              <AiAnalysisMobileIntro
-                onCadOpen={() => setCadOpen(true)}
-                onQuoteOpen={() => { setQuotePrefill(""); setQuoteOpen(true); }}
-              />
+            {/* Mobile: reuses the same text block above (Reveal), only the demo widget switches */}
+            <div className="mt-2 lg:hidden">
+              <ScaledAiDemo onCta={() => { setQuotePrefill(""); setQuoteOpen(true); }} lang="en" />
             </div>
           </div>
         </div>
@@ -644,7 +554,7 @@ export default function EnglishRootPage() {
             ].map((item, i) => (
               <Reveal key={item.title} delay={i * 50}>
                 <div className="h-full overflow-hidden rounded-2xl bg-white sm:rounded-3xl">
-                  <PortfolioImageSlider images={item.images} alt={`${item.title} ${item.subtitle}`.trim()} />
+                  <PortfolioImageSlider images={item.images} alt={`${item.title} ${item.subtitle}`.trim()} lang="en" />
                   <div className="p-4 sm:p-5">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-2.5 py-0.5 text-xs font-medium text-[#86868b]">
                       <span className="h-1 w-1 rounded-full bg-[#F1CE00]" />

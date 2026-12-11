@@ -236,6 +236,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "알루미늄·아연·마그네슘 합금 선택 기준과 톤수 산정식, 살두께·구배 설계 기준, 수량별 단가 구조, 트리밍·후가공 비용까지 다이캐스팅 발주 전 실무 기준을 정리했습니다.",
   path: PATH,
+  alternatePath: "/en/process/die-casting",
 });
 
 const jsonLd = {

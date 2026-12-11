@@ -17,6 +17,7 @@ import {
   Mail,
   ChevronDown,
   Languages,
+  ArrowRight,
 } from "lucide-react";
 import { QuoteModal } from "@/components/QuoteModal";
 import { ContactModal } from "@/components/ContactModal";
@@ -30,6 +31,33 @@ const NAV_LINKS = [
   { href: "/en/portfolio", label: "Portfolio" },
   { href: "/en/ai-analysis", label: "AI Analysis" },
 ];
+
+const TOPIC_GUIDES = [
+  {
+    href: "/en/process/injection-molding",
+    title: "Injection Molding",
+    question: "Where's the line between low-volume and mass production?",
+    desc: "Mold choice by volume, shrinkage/tolerance standards, mold life and lead time",
+  },
+  {
+    href: "/en/process/die-casting",
+    title: "Die Casting",
+    question: "Aluminum or zinc — which alloy should you choose?",
+    desc: "Alloy selection, tonnage sizing, post-processing cost structure",
+  },
+  {
+    href: "/en/process/silicone-mold",
+    title: "Silicone Mold",
+    question: "How many units is the practical limit?",
+    desc: "The 10–100 unit range, mold life, vacuum-casting cost structure",
+  },
+  {
+    href: "/en/process/cnc-machining",
+    title: "CNC Machining",
+    question: "Where's the line between 3-axis and 5-axis?",
+    desc: "Axis selection, machining time by material, cost by tolerance",
+  },
+] as const;
 
 const STEPS = [
   {
@@ -343,6 +371,41 @@ export default function ProcessPage() {
             );
           })}
         </div>
+        </div>
+      </section>
+
+      {/* Process guides — question-form deep-dive pages for mold/machining decisions */}
+      <section className="bg-[#f5f5f7] px-5 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#1d1d1f]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F1CE00]" />
+            Process Guides
+          </p>
+          <h2 className="mb-3 text-3xl font-bold text-[#1d1d1f] sm:text-4xl">Decision Criteria by Process</h2>
+          <p className="mb-8 text-sm leading-relaxed text-[#86868b] sm:text-base">
+            If you&apos;re planning tooling or machining, check the standards for volume and material first.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            {TOPIC_GUIDES.map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="group flex flex-col justify-between rounded-2xl border border-black/5 bg-white p-6 transition hover:border-black/10 sm:rounded-3xl sm:p-8"
+              >
+                <div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[#86868b]">{guide.title}</p>
+                  <h3 className="mb-2 text-lg font-bold leading-snug text-[#1d1d1f]">
+                    {guide.question}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#86868b]">{guide.desc}</p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1d1d1f]">
+                  View the standards
+                  <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

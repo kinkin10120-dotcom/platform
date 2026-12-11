@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown, LayoutDashboard, Lightbulb, Layers, Globe, Palette, PenTool, Rocket, Landmark, Cpu, Ruler, Menu, X, Mail, Languages } from "lucide-react";
 import { QuoteModal } from "@/components/QuoteModal";
 import { ContactModal } from "@/components/ContactModal";
+import { FAQS } from "./faqs";
 
 // src/app/service/ServiceClient.tsx의 영문 버전. src/app/en/page.tsx 상단 주석과 같은 이유로
 // 별도 파일로 관리한다(자동 동기화 없음). 한국어 원본의 hasBatchim/eunNeun/iGa(조사 선택
@@ -271,49 +272,6 @@ const SERVICES = [
     cta: { label: "Ask About Crowdfunding", href: "contact" },
     category: "Gov't Programs & Funding",
     badge: "Former Wadiz Partners & Funding Planners",
-  },
-];
-
-const FAQS = [
-  {
-    q: "Is there a fee for quote consultations or initial advice?",
-    a: "No, it's free. Tell us about your product and where you are in development, and we'll point you to the right service.",
-  },
-  {
-    q: "Is the AI manufacturing analysis free?",
-    a: "Yes, it's free. Upload a drawing (STP, STEP, DXF, DWG, etc.) and our AI will analyze how to manufacture it.",
-  },
-  {
-    q: "My design or engineering is already done — can I just outsource production?",
-    a: "Yes. Through our manufacturing sourcing & management service, HANDYHAND can step in at your current stage and take charge of just factory sourcing and production management.",
-  },
-  {
-    q: "How long does development usually take?",
-    a: "It depends on the product's complexity, materials, and production volume. Share your drawing or idea with us and we'll give you an accurate timeline in consultation.",
-  },
-  {
-    q: "Is there a minimum order quantity (MOQ)?",
-    a: "It varies by product and manufacturing method (injection molding, CNC, die casting, etc.). We'll advise the right minimum quantity for your product in consultation.",
-  },
-  {
-    q: "How is quality managed for production in China?",
-    a: "Our own QC staff at HANDYHAND's office and factory in Guangdong, China oversee the entire production process directly. Progress is shared in real time through the HANDYWORKS platform.",
-  },
-  {
-    q: "Can this be tied to government programs like the Startup Growth Package or TIPS?",
-    a: "Yes. We run a dedicated service that manages product development deliverables and supporting documents to match your program's business plan milestones.",
-  },
-  {
-    q: "Can you help launch a crowdfunding campaign like Wadiz?",
-    a: "Yes. Our team, made up of former Wadiz Partners and funding planners, supports everything from product development to campaign page planning, reward tiers, and post-campaign reward production scheduling.",
-  },
-  {
-    q: "Can I work directly with an industrial designer?",
-    a: "Yes, HANDYHAND's partner designers can handle exterior design turnkey.",
-  },
-  {
-    q: "Can we sign an NDA?",
-    a: "Yes. Just ask, and we'll sign an NDA first before you share any drawings or ideas with us.",
   },
 ];
 

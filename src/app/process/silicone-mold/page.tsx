@@ -301,6 +301,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "실리콘 몰드(진공주형)는 10~100개 구간에서 씁니다. 몰드 수명으로 몰드 개수를 세는 법, 마스터·몰드·성형비 단가 구조, 우레탄 수지 선택, 수축 0.2~0.5%와 설계 기준, LSR과 헷갈리는 지점, 5~10일 납기까지 정리했습니다.",
   path: PATH,
+  alternatePath: "/en/process/silicone-mold",
 });
 
 const jsonLd = {

@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: HOME_TITLE,
     description: "제품기획 · 설계 · 개발 · 금형 · 양산을 한 번에.",
     images: ["/og-image.png"],

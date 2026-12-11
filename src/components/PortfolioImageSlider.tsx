@@ -2,7 +2,16 @@
 
 import { useState, useEffect } from "react";
 
-export function PortfolioImageSlider({ images, alt }: { images: string[]; alt: string }) {
+export function PortfolioImageSlider({
+  images,
+  alt,
+  lang = "ko",
+}: {
+  images: string[];
+  alt: string;
+  /** alt 텍스트 접미사 언어 — 영문 페이지는 "en"을 넘겨 "제품 사진" 대신 "product photo"를 쓴다. */
+  lang?: "ko" | "en";
+}) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -11,11 +20,13 @@ export function PortfolioImageSlider({ images, alt }: { images: string[]; alt: s
     return () => clearInterval(timer);
   }, [images.length]);
 
+  const suffix = lang === "en" ? "product photo" : "제품 사진";
+
   return (
     <div className="relative w-full aspect-square bg-[#f5f5f7] overflow-hidden">
       {images.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={src} src={src} alt={images.length > 1 ? `${alt} 제품 사진 ${i + 1}` : `${alt} 제품 사진`} className={`absolute inset-0 z-10 h-full w-full object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
+        <img key={src} src={src} alt={images.length > 1 ? `${alt} ${suffix} ${i + 1}` : `${alt} ${suffix}`} className={`absolute inset-0 z-10 h-full w-full object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
       ))}
       {images.length > 1 && (

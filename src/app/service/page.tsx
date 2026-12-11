@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ServiceClient from "./ServiceClient";
-import { pageMetadata } from "@/lib/seo";
+import { FAQS } from "./faqs";
+import { JsonLd } from "@/components/JsonLd";
+import { faqPageJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "서비스 | HANDYHAND",
@@ -10,6 +12,14 @@ export const metadata: Metadata = pageMetadata({
   alternatePath: "/en/service",
 });
 
+// FAQS는 ServiceClient.tsx의 화면에 보이는 FAQ와 같은 배열이므로 텍스트가 어긋나지 않는다.
+const faqJsonLd = faqPageJsonLd(FAQS, "/service");
+
 export default function ServicePage() {
-  return <ServiceClient />;
+  return (
+    <>
+      <JsonLd data={faqJsonLd} />
+      <ServiceClient />
+    </>
+  );
 }

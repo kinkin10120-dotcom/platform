@@ -41,111 +41,58 @@ const CLIENT_STORIES = [
   },
 ];
 
-function AnimatedExperienceStat() {
-  const target = 40;
-  const [display, setDisplay] = useState(0);
+/**
+ * 통계 카운터 — 초기 HTML에 이미 최종값이 들어 있어야 크롤러가 0으로 읽지 않는다(GEO).
+ * display를 0부터 다시 세는 대신, 화면에 보일 때 페이드인만 재생해 최종값이 바뀌어 보이지 않게 한다.
+ */
+function useRevealOnScroll() {
   const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const duration = 1100;
-    const intervalMs = duration / target;
-    let current = 0;
-    let timer: ReturnType<typeof setInterval>;
-
+    const el = ref.current;
+    if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          setVisible(true);
           observer.disconnect();
-          timer = setInterval(() => {
-            current += 1;
-            setDisplay(current);
-            if (current >= target) clearInterval(timer);
-          }, intervalMs);
         }
       },
       { threshold: 0.5 }
     );
-    if (ref.current) observer.observe(ref.current);
-    return () => { observer.disconnect(); clearInterval(timer); };
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
+  return { ref, visible };
+}
+
+function AnimatedExperienceStat() {
+  const { ref, visible } = useRevealOnScroll();
   return (
-    <div ref={ref}>
-      <p className="text-xl font-bold text-white sm:text-4xl">{display < target ? display : `${target}년+`}</p>
+    <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100" : "opacity-0 translate-y-2"}`}>
+      <p className="text-xl font-bold text-white sm:text-4xl">40년+</p>
       <p className="mt-1 text-[10px] uppercase tracking-widest text-white/30 sm:text-xs">제품개발 경력</p>
     </div>
   );
 }
 
 function AnimatedProductStat() {
-  const target = 300;
-  const steps = 50;
-  const [display, setDisplay] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const duration = 1100;
-    const intervalMs = duration / steps;
-    let current = 0;
-    let timer: ReturnType<typeof setInterval>;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          observer.disconnect();
-          timer = setInterval(() => {
-            current += 1;
-            const value = Math.min(target, Math.round((current / steps) * target));
-            setDisplay(value);
-            if (current >= steps) clearInterval(timer);
-          }, intervalMs);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => { observer.disconnect(); clearInterval(timer); };
-  }, []);
-
+  const { ref, visible } = useRevealOnScroll();
   return (
-    <div ref={ref}>
-      <p className="text-xl font-bold text-white sm:text-4xl">{display < target ? display : `${target}+`}</p>
+    <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100" : "opacity-0 translate-y-2"}`}>
+      <p className="text-xl font-bold text-white sm:text-4xl">300+</p>
       <p className="mt-1 text-[10px] uppercase tracking-widest text-white/30 sm:text-xs">누적 개발 제품</p>
     </div>
   );
 }
 
 function AnimatedPartnerStat() {
-  const target = 30;
-  const [display, setDisplay] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const duration = 1100;
-    const intervalMs = duration / target;
-    let current = 0;
-    let timer: ReturnType<typeof setInterval>;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          observer.disconnect();
-          timer = setInterval(() => {
-            current += 1;
-            setDisplay(current);
-            if (current >= target) clearInterval(timer);
-          }, intervalMs);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => { observer.disconnect(); clearInterval(timer); };
-  }, []);
-
+  const { ref, visible } = useRevealOnScroll();
   return (
-    <div ref={ref}>
-      <p className="text-xl font-bold text-white sm:text-4xl">{display < target ? display : `${target}+`}</p>
+    <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100" : "opacity-0 translate-y-2"}`}>
+      <p className="text-xl font-bold text-white sm:text-4xl">30+</p>
       <p className="mt-1 text-[10px] uppercase tracking-widest text-white/30 sm:text-xs">국내외 협력 브랜드사</p>
     </div>
   );
@@ -192,42 +139,6 @@ function Reveal({
       }}
     >
       {children}
-    </div>
-  );
-}
-
-function AiAnalysisMobileIntro({ onCadOpen, onQuoteOpen }: { onCadOpen: () => void; onQuoteOpen: () => void }) {
-  return (
-    <div>
-      <p className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#1d1d1f]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#F1CE00]" />
-        AI Analysis · Free
-      </p>
-      <h2 className="mb-6 text-3xl font-bold leading-tight text-[#1d1d1f]">
-        도면을 올리면 AI가<br />제조 방법을 분석합니다
-      </h2>
-      <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-black/5 bg-[#f5f5f7] px-3 py-1.5">
-        <span className="h-1.5 w-1.5 rounded-full bg-green-500"></span>
-        <span className="text-xs font-medium text-[#4a4a4c]">누적 1,200+ 파일 분석 완료 · 무료</span>
-      </div>
-      <p className="mb-8 text-sm leading-relaxed text-[#86868b] sm:text-base">
-        견적 요청 전에 무료로 사용해보세요.<br className="sm:hidden" />분석 결과는 자동으로 견적 요청서에 연결됩니다.
-      </p>
-      <div className="flex flex-wrap items-center gap-4">
-        <button
-          onClick={onCadOpen}
-          className="inline-flex items-center gap-2 rounded-full bg-[#1d1d1f] px-7 py-3 text-sm font-semibold text-white transition hover:bg-black"
-        >
-          무료로 분석 시작하기 →
-        </button>
-        <Link href="/ai-analysis" className="text-sm font-medium text-[#1d1d1f]/70 transition hover:text-[#1d1d1f]">
-          자세히 보기 →
-        </Link>
-      </div>
-
-      <div className="mt-10">
-        <ScaledAiDemo onCta={onQuoteOpen} />
-      </div>
     </div>
   );
 }
@@ -392,7 +303,7 @@ export default function RootPage() {
             <span className="text-white/50">혼자 해결하지<br className="sm:hidden" /> 않아도 됩니다.</span>
           </h1>
           <p className="mb-5 max-w-lg text-sm leading-relaxed text-white/50 sm:mb-6 sm:text-lg">
-            아이디어가 제품이 되는 가장 확실한 방법.
+            기획·설계는 한국에서, 양산은 중국 광둥성 자체 사무소·공장에서. 한 팀이 처음부터 끝까지 책임집니다.
           </p>
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 sm:mb-10">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F1CE00]" />
@@ -460,8 +371,9 @@ export default function RootPage() {
         </div>
       </section>
 
-      {/* 마르키 */}
-      <div className="overflow-hidden border-y border-white/10 bg-black py-5">
+      {/* 마르키 — 순수 장식(스크롤 애니메이션)이며 "서비스" 섹션의 실제 콘텐츠를 반복할 뿐이므로
+          스크린리더·크롤러의 텍스트 추출 대상에서 제외한다(aria-hidden). */}
+      <div aria-hidden="true" className="overflow-hidden border-y border-white/10 bg-black py-5">
         <div className="animate-marquee flex items-center">
           {[...Array(5)].map((_, i) =>
             ["제품기획", "설계", "금형 제작", "제품생산", "브랜딩", "크라우드펀딩", "OEM · ODM", "상세페이지 제작", "AI 제조분석", "올인원 솔루션", "와디즈 런칭지원", "지원사업 연계"].map((item, idx) => (
@@ -546,8 +458,8 @@ export default function RootPage() {
         </div>
       </section>
 
-      {/* 마르키 (역방향) */}
-      <div className="overflow-hidden border-y border-white/10 bg-black py-5">
+      {/* 마르키 (역방향) — 위와 동일하게 장식용이므로 aria-hidden */}
+      <div aria-hidden="true" className="overflow-hidden border-y border-white/10 bg-black py-5">
         <div className="animate-marquee-reverse flex items-center">
           {[...Array(5)].map((_, i) =>
             ["제품기획", "설계", "금형 제작", "제품생산", "브랜딩", "크라우드펀딩", "OEM · ODM", "상세페이지 제작", "AI 제조분석", "올인원 솔루션", "와디즈 런칭지원", "지원사업 연계"].map((item, idx) => (
@@ -576,7 +488,7 @@ export default function RootPage() {
         />
         <div className="relative mx-auto max-w-6xl">
           <div className="grid gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-0 lg:items-center">
-            <Reveal className="hidden lg:block lg:pr-20">
+            <Reveal className="lg:pr-20">
               <p className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#1d1d1f]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F1CE00]" />
                 AI Analysis · Free
@@ -631,12 +543,9 @@ export default function RootPage() {
               </div>
             </Reveal>
 
-            {/* 모바일: 애니메이션 재생 후 설명으로 전환 */}
-            <div className="lg:hidden">
-              <AiAnalysisMobileIntro
-                onCadOpen={() => setCadOpen(true)}
-                onQuoteOpen={() => { setQuotePrefill(""); setQuoteOpen(true); }}
-              />
+            {/* 모바일: 데스크톱과 같은 텍스트(위 Reveal)를 재사용하고, 데모 애니메이션만 모바일 전용으로 교체 */}
+            <div className="mt-2 lg:hidden">
+              <ScaledAiDemo onCta={() => { setQuotePrefill(""); setQuoteOpen(true); }} />
             </div>
           </div>
         </div>

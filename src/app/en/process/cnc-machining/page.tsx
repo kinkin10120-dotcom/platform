@@ -8,14 +8,14 @@ const PATH = "/en/process/cnc-machining";
 /**
  * English version of src/app/process/cnc-machining/page.tsx. Figures and thresholds are
  * carried over unchanged from the Korean source (documents/기술지식/04_CNC_기계가공.md,
- * 05_수주판단_체크리스트.md) — only the language changes. Currency stays in KRW (₩) to avoid
- * introducing an estimated FX conversion.
+ * 05_수주판단_체크리스트.md) — only the language changes. The site publishes no unit prices, so
+ * currency is not used here: cost is described as structure and relative level only.
  */
 
 const FAQ = [
   {
     q: "Is CNC cheaper than injection molding at 100 units?",
-    a: "Start with the material. For metal parts, CNC is usually the better call up to around 100 units. For plastic parts, setup cost spreads out at 100 units, bringing per-unit cost down 30–40% versus a single unit — but that still needs to be compared against an aluminum prototype mold (₩2M–8M, 3–5 weeks) under the same conditions. Once plastic volume passes 300 units, injection molding becomes cheaper.",
+    a: "Start with the material. For metal parts, CNC is usually the better call up to around 100 units. For plastic parts, setup cost spreads out at 100 units, bringing per-unit cost down 30–40% versus a single unit — but that still needs to be compared against an aluminum prototype mold (3–5 weeks) under the same conditions. Once plastic volume passes 300 units, injection molding becomes cheaper.",
   },
   {
     q: "Is 5-axis always more precise than 3-axis?",
@@ -46,10 +46,12 @@ const DATA: ProcessLandingData = {
     "5-axis only when complex curves or 5 faces need to be machined in a single setup. Flat faces and pockets are cheaper and faster on 3-axis.",
   answerPoints: [
     "Tolerance bands: general ±0.1mm, commercial ±0.05mm, precision ±0.02mm, high-precision ±0.01mm.",
-    "Hourly rate: 3-axis ₩40K–80K, 5-axis ₩80K–150K — plus setup time.",
+    "Hourly rate: 5-axis runs about double 3-axis — plus setup, CAM and inspection effort.",
     "Unit price for 1 piece vs. 100 pieces can differ by more than 3×.",
     "Lead time: 1–4 weeks. Specialty materials or post-processing add 1–2 weeks.",
   ],
+  disclaimer:
+    "Detailed quotes and conditions vary by product depending on material, size, quantity, geometry and post-processing.",
   blocks: [
     {
       kind: "table",
@@ -284,7 +286,7 @@ const DATA: ProcessLandingData = {
     {
       href: "/en/process/silicone-mold",
       label: "Silicone Mold Guide",
-      desc: "How mold life and cost are set when replicating 10–100 units from a CNC-machined master.",
+      desc: "How mold life and cost structure work when replicating 3–20 units from a CNC-machined master.",
     },
     {
       href: "/en/process/die-casting",

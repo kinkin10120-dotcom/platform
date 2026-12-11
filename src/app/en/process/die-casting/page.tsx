@@ -8,9 +8,8 @@ const PATH = "/en/process/die-casting";
 /**
  * English version of src/app/process/die-casting/page.tsx. Figures and thresholds are carried
  * over unchanged from the Korean source (documents/기술지식/02_다이캐스팅_설계.md,
- * 05_수주판단_체크리스트.md) — only the language changes. Currency is kept in KRW (₩) rather
- * than converted, to stay numerically faithful to the source instead of introducing an
- * estimated FX rate.
+ * 05_수주판단_체크리스트.md) — only the language changes. The site publishes no unit prices, so
+ * currency is not used here: cost is described as structure and relative level only.
  */
 
 const FAQ = [
@@ -20,7 +19,7 @@ const FAQ = [
   },
   {
     q: "Is die casting the right call at around 2,000 units a year?",
-    a: "The break-even volume is roughly 3,000 units/year. Below 1,000 units, mold amortization alone exceeds ₩10,000 per unit, making CNC machining or sand/investment casting more economical. In the 1,000–3,000 range, compare unit pricing across volume tiers before deciding.",
+    a: "The break-even volume is roughly 3,000 units/year. Below 1,000 units, mold amortization dominates the unit price, making CNC machining or sand/investment casting more economical. In the 1,000–3,000 range, compare unit pricing across volume tiers before deciding.",
   },
   {
     q: "Can you make hermetic (leak-proof) parts?",
@@ -32,7 +31,7 @@ const FAQ = [
   },
   {
     q: "Are there extra costs beyond the mold itself?",
-    a: "A separate trimming (die-cut) mold is needed alongside the main mold, adding ₩5M–20M (a 20–30% swing in total investment). Post-processing (CNC, surface treatment, impregnation) makes up 30–50% of unit cost, so clarify whether the trimming mold is included and the post-processing scope when requesting a quote.",
+    a: "A separate trimming (die-cut) mold is needed alongside the main mold, which raises total investment by 20–30%. Post-processing (CNC, surface treatment, impregnation) makes up 30–50% of unit cost, so clarify whether the trimming mold is included and the post-processing scope when requesting a quote.",
   },
 ];
 
@@ -48,8 +47,10 @@ const DATA: ProcessLandingData = {
     "Zinc = hot chamber. Aluminum/magnesium = cold chamber.",
     "Break-even volume: roughly 3,000 units/year",
     "Mold life: aluminum 80K–150K shots, zinc 500K–1M shots",
-    "Mold cost (approx.): small single-cavity ₩15M–40M, mid-size ₩40M–100M",
+    "Mold cost: small single-cavity < mid-size < large multi-cavity. Mid-size runs about twice the small one",
   ],
+  disclaimer:
+    "Detailed quotes and conditions vary by product depending on material, size, quantity, geometry and post-processing.",
   blocks: [
     {
       kind: "table",
@@ -66,7 +67,7 @@ const DATA: ProcessLandingData = {
         ["Zamak 5 (Zinc)", "6.60", "330–350 MPa", "Excellent", "Parts needing threads or extra strength"],
       ],
       note:
-        "As of Q1 2026, rough South Korean raw material costs run aluminum ₩4,200–4,300/kg, zinc ₩5,400/kg, magnesium ₩3,900/kg. These swing significantly, so quotes include a raw-material indexation clause and a validity period (15–30 days).",
+        "Raw material cost tracks aluminum, zinc and magnesium market prices and swings widely, so quotes include a raw-material indexation clause and a validity period (15–30 days).",
     },
     {
       kind: "cards",
@@ -113,7 +114,7 @@ const DATA: ProcessLandingData = {
         ["50,000 units", "Low", "1.05–1.15", "Competitive unit pricing"],
         ["100,000+ units", "Negligible", "1.0 (baseline)", "Material, cycle time, and post-processing drive cost"],
       ],
-      note: "Below 1,000 units, mold amortization alone exceeds ₩10,000 per unit. That range fits CNC machining or sand/investment casting better.",
+      note: "Below 1,000 units, mold amortization dominates the unit price. That range fits CNC machining or sand/investment casting better.",
     },
     {
       kind: "table",
@@ -171,16 +172,16 @@ const DATA: ProcessLandingData = {
       eyebrow: "Post-processing",
       title: "Why Does Post-processing Account for Half the Cost?",
       intro: "Die casting doesn't end at the casting step. Counting the machined faces and surface-treatment requirements on the drawing is the key to quote accuracy.",
-      columns: ["Post-process", "Approx. Unit Cost", "Key Consideration"],
+      columns: ["Post-process", "Relative Cost Level", "Key Consideration"],
       rows: [
-        ["Trimming/deburring", "₩100–500", "Needs a separate die-cut mold (+₩5M–20M)"],
-        ["Shot blasting", "₩200–800", "Surface uniformity"],
-        ["Additional CNC machining", "₩1,000–10,000", "Depends on machined area/tolerance"],
-        ["Anodizing (Type II)", "₩1,500–6,000", "Aluminum only"],
-        ["Powder coating", "₩1,500–5,000", "Specify pre/post-paint dimensional basis on the drawing"],
-        ["Plating (zinc/nickel)", "₩500–2,000", "Zinc part appearance"],
-        ["Impregnation", "₩300–1,500", "Required for hermetic parts"],
-        ["Leak testing", "₩500–2,000", "100% inspection condition"],
+        ["Trimming/deburring", "Low", "Needs a separate die-cut mold (20–30% of total investment)"],
+        ["Shot blasting", "Low", "Surface uniformity"],
+        ["Additional CNC machining", "High", "Depends on machined area/tolerance"],
+        ["Anodizing (Type II)", "Medium–high", "Aluminum only"],
+        ["Powder coating", "Medium", "Specify pre/post-paint dimensional basis on the drawing"],
+        ["Plating (zinc/nickel)", "Medium", "Zinc part appearance"],
+        ["Impregnation", "Low", "Required for hermetic parts"],
+        ["Leak testing", "Low–medium", "100% inspection condition"],
       ],
       note:
         "Post-processing is 30–50% of unit cost. Whether a trimming mold is included swings total investment by 20–30% — always confirm this when requesting a quote.",
@@ -194,11 +195,11 @@ const DATA: ProcessLandingData = {
       rows: [
         ["Standard steel grade", "SKD61 (H13), 44–48 HRC · nitriding/PVD coating extends life 1.5–3×"],
         ["Mold life", "Aluminum 80K–150K shots / Zinc 500K–1M / Magnesium 100K–200K"],
-        ["Mold cost (approx.)", "Small single-cavity ₩15M–40M / mid-size ₩40M–100M / large multi-cavity ₩100M+"],
-        ["Structural surcharges", "Each slide +₩3M–8M, insert core +₩2M–5M"],
+        ["Mold cost level", "Small single-cavity < mid-size < large multi-cavity. Mid-size runs about twice the small one; large multi-cavity goes further"],
+        ["Structural surcharges", "Each slide +20–25% of base mold cost, insert cores less"],
         ["Multi-cavity", "2 cavities 1.6–2×, 4 cavities 2.5–3.5×"],
-        ["Vacuum system", "+₩5M–15M (for porosity/hermetic requirements)"],
-        ["Trimming mold", "+₩5M–20M (built separately from the main mold)"],
+        ["Vacuum system", "+30–40% of base mold cost (for porosity/hermetic requirements)"],
+        ["Trimming mold", "+20–30% of total investment (built separately from the main mold)"],
         ["Build time", "6–12 weeks + trial shots · a new mold inside 4 weeks is effectively not possible"],
       ],
       note:

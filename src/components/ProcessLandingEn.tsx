@@ -68,6 +68,8 @@ export type ProcessLandingData = {
   heroSub: string;
   answer: string;
   answerPoints: string[];
+  /** Highlighted quote-terms note shown right under the short-answer card. */
+  disclaimer?: string;
   blocks: LandingBlock[];
   faqTitle: string;
   faq: { q: string; a: string }[];
@@ -328,6 +330,16 @@ export default function ProcessLandingEn({ data }: { data: ProcessLandingData })
             ))}
           </ul>
         </div>
+        {data.disclaimer && (
+          <div className="mx-auto mt-3 max-w-4xl rounded-2xl border border-[#F1CE00]/50 bg-[#FFF8E1] px-5 py-4 sm:px-6">
+            <p className="flex flex-col gap-1.5 text-[13px] leading-relaxed text-[#1d1d1f] sm:flex-row sm:items-start sm:gap-2.5 sm:text-sm">
+              <span className="inline-flex w-fit shrink-0 items-center rounded-full bg-[#F1CE00] px-2.5 py-0.5 text-[11px] font-bold text-black">
+                Note
+              </span>
+              <span className="font-semibold">{data.disclaimer}</span>
+            </p>
+          </div>
+        )}
       </section>
 
       {/* Decision-criteria blocks */}

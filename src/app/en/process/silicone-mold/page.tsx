@@ -6,28 +6,29 @@ import { breadcrumbJsonLd, faqPageJsonLd, pageMetadata, serviceJsonLd } from "@/
 const PATH = "/en/process/silicone-mold";
 
 /**
- * English version of src/app/process/silicone-mold/page.tsx. Figures and thresholds are
- * carried over unchanged from the Korean source (documents/기술지식/03_실리콘금형_설계.md,
- * 05_수주판단_체크리스트.md) — only the language changes. Currency stays in KRW (₩) to avoid
- * introducing an estimated FX conversion.
+ * English version of src/app/process/silicone-mold/page.tsx. Thresholds follow the silicone mold
+ * standard fixed on 2026-12-11: about 5 parts per mold as a planning baseline (actual life varies
+ * with shape, resin and part size; complex/undercut parts 1–3), parts molded in production-grade
+ * injection resins (ABS, PC, PP, TPU), and a 3–20 unit fit. No unit prices are published on the
+ * site, so this page describes cost structure and relative levels only.
  */
 
 const FAQ = [
   {
-    q: "Can one silicone mold produce 100 units?",
-    a: "Yes, but you'll need several molds. A standard RTV mold lasts 25–50 pulls for simple shapes, or 15–25 with undercuts — so 100 units needs 2–4 molds, and mold cost scales 2–4× with it. If you're past 100 units and expect reorders, an aluminum prototype mold (3–5 weeks) comes out cheaper on total cost.",
+    q: "Can one silicone mold produce 30 units?",
+    a: "Yes, but you'll need several molds. A mold yields about 5 parts on average — a planning baseline, since a simple shape lasts longer while undercuts, thin walls or sharp corners can tear one within three. On that baseline, 30 units means six molds, and mold cost becomes the largest line in the total. Past 20 units with reorders expected, compare against an aluminum prototype mold (3–5 weeks) on total cost.",
   },
   {
     q: "Can we make 30 units of a silicone product in low volume?",
-    a: "Not through vacuum casting, if the part material itself is silicone. Vacuum casting uses silicone as the mold and pours polyurethane into it — the output is polyurethane, not silicone. An actual silicone part needs liquid silicone injection (LSR) or compression molding; for low volumes, check mold cost and volume requirements first.",
+    a: "Not through vacuum casting, if the part material itself is silicone. Vacuum casting uses silicone as the mold and fills it with injection resin — the output is ABS, PC, PP, TPU or a similar molding resin. An actual silicone part needs liquid silicone injection (LSR) or compression molding; for low volumes, check mold cost and volume requirements first.",
   },
   {
-    q: "What's the unit cost for a run of 30?",
-    a: "For a palm-sized housing, painted, 30 units runs about ₩2.8M total, or roughly ₩93,000 per unit — ₩300,000 for the master, ₩700,000 for 2 molds, ₩1.2M for molding (₩40,000 × 30), and ₩600,000 for post-processing (₩20,000 × 30). The same part via 3D printing for 30 units runs ₩2M–2.8M, so at similar pricing we'd recommend vacuum casting for its better appearance and texture.",
+    q: "What does a run of 30 cost?",
+    a: "It varies too much with part size, geometry and post-processing scope to put a number on it up front. Send the drawing, volume, number of colors and painting scope, and we'll break it into master, molds, molding and post-processing. The same 30 units of a palm-sized housing and a case twice that size differ widely, and the mold count changes the total as well. If surface and material aren't the constraint, 3D printing is the cheaper route.",
   },
   {
     q: "Is a ±0.1mm tolerance guaranteed?",
-    a: "Not on assembly-critical dimensions. Polyurethane shrinks 0.2–0.5% as it cures, and that range isn't perfectly consistent. We compensate by building shrinkage into the master and keep precision only on functional dimensions. If you need ±0.1mm across the board plus assembly fit, a prototype or production mold is the safer route.",
+    a: "Not on assembly-critical dimensions. The resin shrinks 0.2–0.5% as it cures, that range isn't consistent, and large-shrinkage resins such as PP or TPU can move 1% or more. We compensate by building shrinkage into the master and keep precision only on functional dimensions. If you need ±0.1mm across the board plus assembly fit, a prototype or production mold is the safer route.",
   },
   {
     q: "Can a mold be reused indefinitely?",
@@ -37,114 +38,117 @@ const FAQ = [
 
 const DATA: ProcessLandingData = {
   eyebrow: "Silicone Mold · Vacuum Casting",
-  h1: "Silicone Mold (Vacuum Casting): How Many Units Is the Practical Limit?",
+  h1: "Silicone Mold: Why a Prototype Mold Enters the Picture Past 30 Units",
   heroImage: "/process-silicone.jpg",
   heroSub:
-    "Silicone molds are a tool for the 10–100 unit range. Unit cost hinges on how many molds you actually need and how much master rework goes in.",
+    "A silicone mold yields about 5 parts on average. Because that shifts with shape and material, the quote turns on mold count more than on unit count.",
   answer:
-    "10–100 units fits silicone molds. Past roughly 200 units with reorders expected, a prototype mold is cheaper on total cost.",
+    "3–20 units fits a silicone mold. Past 20 units with reorders expected, compare total cost against an aluminum prototype mold.",
   answerPoints: [
-    "Sweet spot is 10–100 units, with 10–50 being most comfortable. 5–10 days including the master.",
-    "Mold life drops fast: 25–50 pulls for simple shapes, 15–25 with undercuts.",
-    "Upfront cost: master ₩100K–500K, silicone mold ₩200K–800K. Double that if you need two molds.",
-    "Molding cost runs ₩30K–150K per unit; shrinkage is budgeted at 0.2–0.5%.",
+    "About 5 parts per mold on average. Simple shapes last longer; undercut or thin-wall parts tear sooner.",
+    "Molds needed = volume ÷ 5, rounded up. 30 units is six molds.",
+    "Parts are molded in production-grade injection resins (ABS, PC, PP, TPU); shrinkage is budgeted at 0.2–0.5%.",
+    "5–10 days including the master. Total = master + molds + molding + post-processing.",
   ],
+  disclaimer:
+    "Detailed quotes and conditions vary by product depending on material, size, quantity, geometry and post-processing.",
   blocks: [
     {
       kind: "table",
       eyebrow: "Quantity",
       title: "Which Process Fits Which Volume?",
-      intro: "A silicone mold is a cheap tool for pulling low volumes fast. 3D printing is decided by volume; injection molding by total cost.",
-      columns: ["Volume", "Best-Fit Process", "Upfront Cost", "Unit Cost Trend", "Lead Time", "Quality"],
+      intro:
+        "A silicone mold is a cheap tool for pulling low volumes fast. 3D printing is decided by volume; injection molding by total cost.",
+      columns: ["Volume", "Best-Fit Process", "Upfront Load", "Unit Cost Trend", "Lead Time", "Quality"],
       rows: [
-        ["1–5 units", "3D printing · CNC", "None", "High, flat regardless of volume", "2–10 days", "Form check"],
-        ["10–50 units", "Vacuum casting (silicone mold)", "Master + mold cost", "Drops sharply within mold life", "5–10 days", "Near-production appearance"],
-        ["50–300 units", "Aluminum prototype mold (QDM)", "Prototype mold cost", "Falls to injection-level unit cost", "3–5 weeks", "Actual resin"],
-        ["300–1,000 units", "Prototype mold + multi-cavity", "Moderate", "Low", "4–6 weeks", "Actual resin"],
+        ["1–3 units", "3D printing · CNC", "None (modelling/printing)", "High, flat regardless of volume", "2–10 days", "Form check"],
+        ["3–20 units", "Vacuum casting (silicone mold)", "Master + several molds", "Drops sharply within mold life", "5–10 days", "Same injection resin as production"],
+        ["20–300 units", "Aluminum prototype mold (QDM)", "One prototype mold", "Falls toward injection unit cost", "3–5 weeks", "Injection resin"],
+        ["300–1,000 units", "Prototype mold + multi-cavity", "Moderate", "Low", "4–6 weeks", "Injection resin"],
         ["1,000+ units", "Steel production mold", "High mold cost", "Lowest", "6–14 weeks", "Production-grade"],
       ],
       note:
-        "Find the crossover by dividing the upfront-cost gap by the unit-cost gap. If 3D printing runs ₩50K/unit and vacuum casting is a ₩700K mold at ₩20K/unit, the crossover is ₩700K ÷ ₩30K ≈ 24 units. Mold life then adds another wrinkle — at a life of 25 pulls, requesting 50 units means two molds and an upfront cost of ₩1.4M, which needs to be recalculated. Quoting 50 units on the 24-unit assumption is a straight loss.",
-    },
-    {
-      kind: "image",
-      eyebrow: "Chart",
-      title: "Where Does the Unit-Cost Line Cross Over?",
-      intro:
-        "Assuming a ₩700K mold, ₩20K/unit molding cost, and a 25-pull mold life, here's unit cost by volume. The line crosses around 24 units, and doesn't drop below ₩48K even past 50 units.",
-      items: [
-        {
-          src: "/process-guide-silicone-quantity.png",
-          alt: "Bar chart comparing per-unit cost of vacuum casting (silicone mold) vs. 3D printing by volume",
-          caption: "₩90K at 10 units, ₩67K at 30 units, ₩48K from 50 units on. The dashed line is 3D printing's ₩50K/unit.",
-        },
-      ],
+        "A mold yields about 5 parts on average — sometimes more on a simple shape, sometimes as few as three when undercuts, thin sections or sharp corners are involved. Once you pass 20 units and the same part is likely to repeat, get an aluminum prototype mold quote (3–5 weeks) and compare the total. Where the totals cross over depends on the part, so it can't be stated in advance.",
     },
     {
       kind: "table",
       eyebrow: "Mold Life",
-      title: "How Many Pulls Does a Mold Survive?",
+      title: "How Many Parts Come Out of One Mold?",
       intro:
-        "The number most often missed in a quote isn't unit cost — it's mold life. Quoting 50 units against a single mold leaves the quote half-costed.",
-      columns: ["Mold Type", "Typical Life (units)", "Best-Case (units)", "Notes"],
+        "The number most often missed in a quote isn't unit cost — it's mold life. Costing 30 units against a single mold leaves the quote at half the real cost.",
+      columns: ["Mold Type", "Parts per Mold", "What Shortens Life", "Notes"],
       rows: [
-        ["Standard RTV silicone", "20–30", "50–100", "Typical vacuum-casting average"],
-        ["Premium silicone (high tear strength)", "30–50", "100–150", "More resistant to tearing"],
-        ["HTV silicone", "100–300", "300–500", "Higher hardness/heat resistance, harder to make"],
-        ["Complex shapes / undercuts", "15–25", "30", "Tears first at sharp corners"],
-        ["Simple shapes", "30–50", "100", "2-piece parting line"],
+        ["Standard RTV silicone", "About 5 on average", "Thin protrusions, sharp corners", "Simple shapes last longer than this"],
+        ["Complex shapes / undercuts", "1–3", "Deep grooves, cut parting lines", "Once torn, that mold is done"],
+        ["Thick walls / high-exotherm resin", "Below average", "Cure exotherm, poor release", "Corrected with cooling and release setup"],
+        ["Molds stored badly", "Below average", "Direct sunlight, stored under pressure", "Store flat in dedicated trays"],
       ],
       note:
-        "Divide required volume by mold life and round up. At a life of 25 and a need for 50 units, that's 2 molds — and double the mold cost. Shape is usually what cuts life short: deep grooves, thin protrusions, and sharp corners tear first. High-exotherm polyurethane or metal-filled resin also wears molds out faster.",
+        "Dividing volume by 5 and rounding up is only the starting point for the calculation. Actual life runs lower or higher with shape, resin and part size, so we re-count the molds from the drawing. Shape is usually what shortens life — deep grooves, thin protrusions and sharp corners tear first, and high-exotherm or metal-filled resins wear a mold faster.",
     },
     {
       kind: "image",
       eyebrow: "Chart",
-      title: "How Many Molds Does 100 Units Need?",
+      title: "Past a Certain Volume, How Many Molds Do You Need?",
       intro:
-        "Volume divided by mold life gives the mold count. A request for 100 units needs four molds; 200 units needs eight — and that's where mold cost doubles, then quadruples.",
+        "Volume divided by parts per mold gives the mold count. At a baseline of 5, 30 units means six molds and 50 units means ten. A complex shape needs more.",
       items: [
         {
           src: "/process-guide-silicone-molds.png",
-          alt: "Bar chart of silicone molds needed by volume (volume divided by 25-pull mold life)",
-          caption: "30 and 50 units need 2 molds, 100 needs 4, 200 needs 8. At ₩350K per mold, 100 units means ₩1.4M in mold cost alone.",
+          alt: "Bar chart of silicone molds needed by volume (volume divided by about 5 parts per mold)",
+          caption:
+            "5 units → 1 mold, 10 → 2, 20 → 4, 30 → 6, 50 → 10. Calculated on a baseline of about 5 parts per mold.",
         },
       ],
     },
     {
       kind: "table",
       eyebrow: "Cost",
-      title: "What Does a Run of 30 Actually Cost?",
+      title: "How Does the Quote Build Up?",
       intro:
-        "Total cost = master + (mold cost × mold count) + (molding cost × volume) + post-processing. Here's a palm-sized housing, painted, for 30 units.",
-      columns: ["Item", "Unit Cost", "Quantity", "Total"],
+        "Total = master + (silicone mold × mold count) + (molding × volume) + post-processing. Part size and geometry split the total before volume does.",
+      columns: ["Item", "How It Applies", "What Drives It Up"],
       rows: [
-        ["Master (SLA + finishing)", "₩300,000", "1", "₩300,000"],
-        ["Silicone mold", "₩350,000", "2 (at a 20-pull life)", "₩700,000"],
-        ["Molding (polyurethane, color)", "₩40,000", "30", "₩1,200,000"],
-        ["Post-processing (deburring, painting)", "₩20,000", "30", "₩600,000"],
-        ["Total", "-", "-", "₩2,800,000"],
-        ["Per unit", "-", "-", "≈ ₩93,000"],
+        ["Master (SLA + finishing)", "Once", "Part size, appearance grade, curvature"],
+        ["Silicone mold", "Volume ÷ 5, rounded up", "Part size, parting count (2 → 3 pieces adds 20–40%)"],
+        ["Molding (injection resin, color)", "Proportional to volume", "Resin grade, number of colors"],
+        ["Post-processing (deburring, painting)", "Proportional to volume", "Paint coverage, printing, assembly"],
       ],
       note:
-        "The same part via 3D printing for 30 units runs ₩50,000–80,000 per unit including post-processing — ₩2M–2.8M total. At similar pricing, we'd recommend vacuum casting for its better appearance and texture. Larger parts need proportionally more silicone, which drives mold cost up sharply; moving from a 2-piece to a 3-piece parting line adds another 20–40%.",
+        "A palm-sized housing, painted, at 30 units carries one master, six molds, 30 molding cycles and 30 post-processing cycles. Part size, geometry and paint coverage then multiply into the total — the same 30 units of a palm-sized housing and a case twice that size differ widely. Quoting without master finishing looks cheaper at first, but print layer lines copy straight onto the part and only show up after painting. If appearance grade is on the line, that item doesn't come out.",
+    },
+    {
+      kind: "image",
+      eyebrow: "Compare",
+      title: "Same Drawing — Which Process Should You Use?",
+      intro:
+        "Choosing by volume alone gets it wrong about half the time. Material and surface requirements have to sit alongside it. Below is where 3D printing, vacuum casting and an aluminum prototype mold split.",
+      items: [
+        {
+          src: "/process-guide-silicone-quantity.png",
+          alt: "Comparison table of 3D printing, vacuum casting (silicone mold) and aluminum prototype mold by typical volume, material, surface and upfront load",
+          caption:
+            "Typical fit: 3D printing 1–10 units, vacuum casting 3–20, aluminum prototype mold 100+. Vacuum casting is chosen for material and surface, not for price.",
+        },
+      ],
     },
     {
       kind: "table",
       eyebrow: "Resin",
-      title: "Which Polyurethane Resin Should You Choose?",
-      intro: "Polyurethane is the most common resin poured into these molds. Grade depends on whether stiffness, feel, or transparency matters most.",
-      columns: ["Resin", "Hardness", "Characteristics", "Typical Use"],
+      title: "Which Injection Resin Should You Choose?",
+      intro:
+        "The mold is filled with a production-grade injection resin — ABS, PC, PP, TPU and the like. Deciding the production resin first lets you judge appearance and feel against the production standard.",
+      columns: ["Resin", "Where Production Uses It", "What It Verifies Here", "Watch Out For"],
       rows: [
-        ["ABS-like polyurethane", "Shore D 70–80", "Good stiffness/appearance, paints well", "Housings, cases"],
-        ["PP-like polyurethane", "Shore D 60–70", "Flexible, shock-absorbing", "Covers, hinge areas"],
-        ["Rubber-like polyurethane", "Shore A 30–90", "Elastic, anti-slip", "Grips, seals, bumpers"],
-        ["Clear polyurethane", "Shore D 70–85", "Transparent, may yellow", "Lenses, windows"],
-        ["Heat-resistant polyurethane", "100–130°C", "High-temperature environments", "Automotive interiors"],
-        ["Epoxy", "Shore D 80–90", "Dimensionally stable/stiff, brittle", "Structural prototypes, electronics potting"],
+        ["ABS", "Housings, cases", "Paintable surface, fastening stiffness", "Thin walls crack under impact"],
+        ["PC", "Clear/translucent covers, lenses", "Clarity, bubbles", "Drying and shrinkage control, polishing"],
+        ["PC/ABS", "Standard appearance parts", "Paint and gloss uniformity", "Color matching takes time"],
+        ["PP", "Hinges, lids, chemical contact", "Flexibility, repeated bending", "Shrinkage can exceed 1%"],
+        ["TPU", "Grips, bumpers, seals", "Rubber feel, elasticity", "Release defects, thin walls tear"],
+        ["PMMA / epoxy", "Lenses, potting, structural prototypes", "Clarity, dimensional stability", "Brittle, extra finishing"],
       ],
       note:
-        "Polyurethane's material properties don't match production resins. If you need ABS-, PC-, or PP-equivalent properties, vacuum casting isn't the answer — move to a prototype or production mold instead. Clear parts add 30–50% for bubble control and polishing, and thick sections can warp or crack from cure exotherm — switch to a low-exotherm grade or pour in stages.",
+        "Vacuum casting fills at low pressure and low speed, so molding conditions differ from injection molding. If drop or heat tests must pass to a production standard, or certification is involved, we verify with a prototype or production mold. Clear parts add effort for bubble control and polishing, and thick sections can warp or crack from cure exotherm — we switch to a low-exotherm grade or pour in stages.",
     },
     {
       kind: "table",
@@ -154,7 +158,7 @@ const DATA: ProcessLandingData = {
         "Lock these in before cutting the master — its surface gets copied directly onto the part, so anything missed here shows up later as an appearance complaint.",
       columns: ["Item", "Standard", "Reason"],
       rows: [
-        ["Shrinkage", "0.2–0.5%", "Polyurethane cure shrinkage; compensate fitted areas on the master"],
+        ["Shrinkage", "0.2–0.5%", "Resin cure shrinkage; compensate fitted areas on the master"],
         ["Minimum wall thickness", "1.0–1.5mm", "Filling/bubbles"],
         ["Maximum wall thickness", "within 10mm (general)", "Exotherm/bubbles/uneven cure"],
         ["Draft", "1–2°", "Demolding"],
@@ -175,11 +179,11 @@ const DATA: ProcessLandingData = {
       items: [
         {
           title: "Master model (1–3 days)",
-          body: "Made via SLA or CNC — SLA for precision, CNC for strength. This step runs ₩100K–500K.",
+          body: "Made via SLA or CNC — SLA for precision, CNC for strength. Part size, curvature and parting design decide the effort here.",
         },
         {
           title: "Master finishing (0.5–1 day)",
-          body: "Sanding and primer remove print layer lines. Skip this and the quote looks cheaper at first, but the lines show up after painting and come back as rework. Budget ₩30K–150K for it.",
+          body: "Sanding and primer remove print layer lines. Skip this and the quote looks cheaper at first, but the lines show up after painting and come back as rework. Appearance-grade parts don't skip it.",
         },
         {
           title: "Silicone mold making (1–2 days)",
@@ -187,7 +191,7 @@ const DATA: ProcessLandingData = {
         },
         {
           title: "Casting (0.5–1 day per batch)",
-          body: "Polyurethane is vacuum-degassed, poured, cured, and demolded. Each batch holds 5–20 units; a color change adds cleaning and pigment swap time.",
+          body: "Injection resin is vacuum-degassed, poured, cured and demolded. Each batch holds 5–20 units; a color change adds cleaning and pigment swap time.",
         },
         {
           title: "Post-processing & painting (0.5–2 days)",
@@ -195,7 +199,7 @@ const DATA: ProcessLandingData = {
         },
       ],
       note:
-        "Master through post-processing takes 5–10 days. Past 200 units, with the same part running repeatedly, or with tolerances under ±0.1mm, this process isn't the answer — we'll point you to a prototype or production mold instead.",
+        "Master through post-processing takes 5–10 days. Past 20 units, with the same part running repeatedly, or with tolerances under ±0.1mm, this process isn't the answer — we'll point you to a prototype or production mold instead.",
     },
     {
       kind: "image",
@@ -225,11 +229,11 @@ const DATA: ProcessLandingData = {
       items: [
         {
           title: "Request for a silicone part → LSR",
-          body: "If the part material itself is silicone, that's LSR or compression molding. An RTV mold can't produce a silicone part — only a polyurethane one.",
+          body: "If the part material itself is silicone, that's LSR or compression molding. An RTV mold can't produce a silicone part — only an injection-resin one.",
         },
         {
-          title: "Over 200 units + reorders → prototype mold",
-          body: "Re-casting the mold repeatedly keeps unit cost from falling further. With reorders expected, an aluminum prototype mold (3–5 weeks) wins on total cost.",
+          title: "Over 20 units + reorders → prototype mold",
+          body: "Re-casting the mold repeatedly keeps unit cost from falling below molding plus post-processing. With reorders expected, an aluminum prototype mold (3–5 weeks) wins on total cost.",
         },
         {
           title: "Tolerance under ±0.1mm + assembly → injection molding",
@@ -245,7 +249,7 @@ const DATA: ProcessLandingData = {
         },
         {
           title: "Requiring production-equivalent material properties",
-          body: "Polyurethane's properties don't match ABS, PC, or PP. If drop or heat tests must pass production standards, we verify with a prototype or production mold instead.",
+          body: "Even with injection resin, the low-pressure fill means molding conditions differ from production. If drop or heat tests must pass production standards, we verify with a prototype or production mold instead.",
         },
       ],
       note:
@@ -261,7 +265,7 @@ const DATA: ProcessLandingData = {
         {
           src: "/process-silicone2.jpg",
           alt: "Silicone phone cases in various colors — silicone-material parts fall under LSR injection molding",
-          caption: "If the part material is silicone, that's liquid silicone injection (LSR) or compression molding. An RTV mold only produces polyurethane parts.",
+          caption: "If the part material is silicone, that's liquid silicone injection (LSR) or compression molding. An RTV mold only produces injection-resin parts.",
         },
       ],
     },
@@ -277,7 +281,7 @@ const DATA: ProcessLandingData = {
     {
       href: "/en/process/injection-molding",
       label: "Injection Molding Guide",
-      desc: "How to choose a mold, and set shrinkage and tolerance, once you move past 200 units into mass production.",
+      desc: "How to choose a mold, and set shrinkage and tolerance, once you move past 20 units into mass production.",
     },
     {
       href: "/en/process/cnc-machining",
@@ -296,9 +300,9 @@ const DATA: ProcessLandingData = {
 };
 
 export const metadata: Metadata = pageMetadata({
-  title: "Silicone Mold (Vacuum Casting): How Many Units Is the Practical Limit? | HANDYHAND",
+  title: "Silicone Mold: Why a Prototype Mold Enters the Picture Past 30 Units | HANDYHAND",
   description:
-    "Silicone molds (vacuum casting) fit the 10–100 unit range. How to count molds needed from mold life, the master/mold/molding cost structure, polyurethane resin choice, 0.2–0.5% shrinkage and design rules, where it's confused with LSR, and a 5–10 day lead time.",
+    "Silicone molds (vacuum casting) fit the 3–20 unit range. How to count molds on a baseline of about 5 parts per mold, the master/mold/molding/post-processing cost structure, choosing ABS, PC, PP or TPU injection resins, 0.2–0.5% shrinkage and design rules, where it's confused with LSR, and a 5–10 day lead time.",
   path: PATH,
   alternatePath: "/process/silicone-mold",
 });
@@ -310,7 +314,7 @@ const jsonLd = {
       name: "Silicone Mold (RTV) Making & Vacuum Casting Low-Volume Production",
       serviceType: "Silicone mold (RTV) making and vacuum casting for low-volume production",
       description:
-        "Low-volume production of 10–100 units covering master-model making (SLA/CNC), silicone mold making, polyurethane vacuum casting, and post-processing/painting. Mold count is sized from required volume and mold life for quoting.",
+        "Low-volume production of 3–20 units covering master-model making (SLA/CNC), silicone mold making, injection-resin vacuum casting, and post-processing/painting. Mold count is sized from required volume and mold life for quoting. Detailed quotes and conditions vary by product depending on material, size, quantity, geometry and post-processing.",
       path: PATH,
     }),
     faqPageJsonLd(FAQ, PATH),

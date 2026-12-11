@@ -13,7 +13,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // FAQS는 ServiceClient.tsx의 화면에 보이는 FAQ와 같은 배열이므로 텍스트가 어긋나지 않는다.
-const faqJsonLd = faqPageJsonLd(FAQS, "/service");
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [faqPageJsonLd(FAQS, "/service")],
+};
 
 export default function ServicePage() {
   return (

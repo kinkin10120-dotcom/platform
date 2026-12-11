@@ -367,8 +367,8 @@ export default function ProcessLandingEn({ data }: { data: ProcessLandingData })
             <p className="text-sm leading-relaxed text-white/55 sm:text-base">
               Philip Choi, CEO of our Hong Kong parent company AIM Technology (HK) Co., Ltd. (founded 2005), and
               Hyungjun Choi, CEO of our Korean entity HANDYHAND Co., Ltd. (founded 2013), work out of the same
-              office — father and son running the business together. We manage our own production line in
-              Guangdong, China directly, verifying mold T1/T2 trials on site ourselves.
+              office — father and son running the business together. We directly manage production at our
+              partner factory in Guangdong, China, verifying mold T1/T2 trials on site ourselves.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3">

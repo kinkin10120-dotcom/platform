@@ -13,7 +13,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // FAQS mirrors the FAQ visible on-screen in ServiceClient.tsx, so the text never drifts apart.
-const faqJsonLd = faqPageJsonLd(FAQS, "/en/service");
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [faqPageJsonLd(FAQS, "/en/service")],
+};
 
 export default function ServicePage() {
   return (

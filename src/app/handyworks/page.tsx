@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, XCircle, Menu, X, BarChart3, Sparkles, ScanSearch, CalendarDays, BellRing, MessageSquare, FileEdit, Video, FileSignature, UserPlus, Rocket, PackageCheck, Mail, ShieldCheck, Search, ChevronDown, ShoppingCart } from "lucide-react";
 import { ContactModal } from "@/components/ContactModal";
@@ -234,8 +235,7 @@ export default function HandyPMPage() {
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center justify-between rounded-full border border-[#e5e5e5] bg-white/90 px-5 py-2.5 backdrop-blur-xl">
             <Link href="/handyworks">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/handyworks-logo.png" alt="HANDYWORKS" className="h-4 w-auto sm:h-5" style={{ filter: "brightness(0)" }} />
+              <Image src="/handyworks-logo.png" alt="HANDYWORKS" width={739} height={144} className="h-4 w-auto sm:h-5" style={{ filter: "brightness(0)" }} />
             </Link>
             <div className="hidden items-center gap-5 sm:flex">
               <a href="#why" className="text-sm text-[#86868b] transition hover:text-[#1d1d1f]">차별점</a>
@@ -384,11 +384,12 @@ export default function HandyPMPage() {
 
       {/* 실적 */}
       <section className="relative overflow-hidden bg-[#1d1d1f] px-6 py-16 sm:py-20">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/track-record-bg.jpg"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-40"
+          fill
+          sizes="100vw"
+          className="object-cover opacity-40"
         />
         <div
           className="pointer-events-none absolute inset-0"
@@ -618,8 +619,7 @@ export default function HandyPMPage() {
 
       {/* 푸터 */}
       <footer className="border-t border-white/10 bg-black px-6 py-12 text-center text-xs text-white/30">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="HANDYHAND" className="mx-auto mb-4 h-5 w-auto" />
+        <Image src="/logo.png" alt="HANDYHAND" width={705} height={144} className="mx-auto mb-4 h-5 w-auto" />
         <p className="mt-1 leading-relaxed">
           주식회사 핸디핸드 · 대표자 최형준 · 사업자등록번호 128-87-00105
         </p>

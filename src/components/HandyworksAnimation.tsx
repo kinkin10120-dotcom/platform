@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Signal, Wifi, BatteryFull } from "lucide-react";
 
 /* ── macOS 타이틀바 ── */
@@ -56,10 +57,10 @@ function DeviceFrame({
         {children}
       </div>
       {/* 디바이스 이미지 — 위에 겹쳐서 프레임 역할 */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={src} alt=""
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", zIndex: 10, pointerEvents: "none" }}
+        fill
+        style={{ zIndex: 10, pointerEvents: "none" }}
       />
     </div>
   );
@@ -67,6 +68,9 @@ function DeviceFrame({
 
 function ScreenShot({ src }: { src: string }) {
   return (
+    // 이 이미지는 MacTitlebar/IosStatusBar와 flexDirection:column 안에서 flex:1로 "남는 공간만
+    // 채우는" 레이아웃이라 next/image의 fill(항상 position:absolute, inset:0)을 쓰면 상태바를
+    // 덮어버린다. 장식용 목업 스크린샷이라 SEO 이득이 없고 레이아웃 깨짐 위험이 더 커서 그대로 둔다.
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { QuoteModal } from "@/components/QuoteModal";
 import { CadAnalysisModal } from "@/components/CadAnalysisModal";
@@ -166,8 +167,7 @@ export default function EnglishRootPage() {
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center justify-between rounded-full border border-white/15 bg-black/70 px-5 py-2.5 backdrop-blur-xl">
             <Link href="/en">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="HANDYHAND" className="h-4 w-auto sm:h-5" />
+              <Image src="/logo.png" alt="HANDYHAND" width={705} height={144} className="h-4 w-auto sm:h-5" />
             </Link>
             <div className="hidden items-center gap-5 lg:flex">
               <Link href="/en/about" className="whitespace-nowrap text-sm text-white/55 transition hover:text-white">About</Link>
@@ -664,8 +664,7 @@ export default function EnglishRootPage() {
 
       {/* Footer */}
       <footer className="border-t border-white/10 bg-black px-6 py-12 text-center text-xs text-white/30">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="HANDYHAND" className="mx-auto mb-4 h-5 w-auto" />
+        <Image src="/logo.png" alt="HANDYHAND" width={705} height={144} className="mx-auto mb-4 h-5 w-auto" />
         <p className="mt-1 leading-relaxed">
           HANDYHAND Co., Ltd. · CEO Hyungjun Choi · Business Registration No. 128-87-00105
         </p>

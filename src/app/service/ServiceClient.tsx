@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, LayoutDashboard, Lightbulb, Layers, Globe, Palette, PenTool, Rocket, Landmark, Cpu, Ruler, Menu, X, Mail, Languages } from "lucide-react";
 import { QuoteModal } from "@/components/QuoteModal";
@@ -374,8 +375,7 @@ export default function ServicePage() {
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center justify-between rounded-full border border-white/15 bg-black/70 px-5 py-2.5 backdrop-blur-xl">
             <Link href="/">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="HANDYHAND" className="h-4 w-auto sm:h-5" />
+              <Image src="/logo.png" alt="HANDYHAND" width={705} height={144} className="h-4 w-auto sm:h-5" />
             </Link>
             <div className="hidden items-center gap-5 lg:flex">
               {NAV_LINKS.map((item) =>
@@ -463,11 +463,13 @@ export default function ServicePage() {
 
       {/* 히어로 */}
       <section className="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden bg-[#1d1d1f] px-6 pb-24 pt-40 text-center sm:min-h-[62vh] sm:pb-32">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/hero-service.jpg"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-90"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-90"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80" />
         <div className="relative z-10 mx-auto max-w-3xl">
@@ -550,8 +552,7 @@ export default function ServicePage() {
                 <LayoutDashboard size={26} strokeWidth={1.75} className="text-[#F1CE00]" />
               </div>
               <div className="flex-1">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/handyworks-logo.png" alt="HANDYWORKS" className="h-5 w-auto sm:h-6" style={{ filter: "brightness(0) invert(1)" }} />
+                <Image src="/handyworks-logo.png" alt="HANDYWORKS" width={739} height={144} className="h-5 w-auto sm:h-6" style={{ filter: "brightness(0) invert(1)" }} />
                 <p className="mt-2 text-sm leading-relaxed text-white/50 sm:text-base">
                   핸디핸드만의 프로젝트 관리 전용 플랫폼. 메신저·이메일로 파편화된 소통을 하나로 통합해 실시간으로 진행 상황을 공유합니다.
                 </p>
@@ -617,11 +618,12 @@ export default function ServicePage() {
                       active ? "-translate-y-0.5 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.25)]" : "shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
                     }`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={m.image}
                       alt={m.name}
-                      className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      fill
+                      sizes="(min-width: 768px) 33vw, 33vw"
+                      className="object-cover transition duration-300 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/5" />
                     <div className="absolute inset-x-0 bottom-0 px-3 pb-2 pt-6 sm:px-5 sm:pb-3 sm:pt-10">
@@ -852,8 +854,7 @@ export default function ServicePage() {
 
       {/* 푸터 */}
       <footer className="border-t border-white/10 bg-black px-6 py-12 text-center text-xs text-white/30">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="HANDYHAND" className="mx-auto mb-4 h-5 w-auto" />
+        <Image src="/logo.png" alt="HANDYHAND" width={705} height={144} className="mx-auto mb-4 h-5 w-auto" />
         <p className="mt-1 leading-relaxed">주식회사 핸디핸드 · 대표자 최형준 · 사업자등록번호 128-87-00105</p>
         <p className="mt-1 leading-relaxed">통신판매업 신고번호 2020-고양덕양구-1900</p>
         <p className="mt-1 leading-relaxed">경기도 고양시 덕양구 삼원로63 고양아크비즈지식산업센터 F804호</p>

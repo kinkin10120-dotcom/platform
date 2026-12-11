@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, Mail, Languages } from "lucide-react";
 import { QuoteModal } from "@/components/QuoteModal";
@@ -110,8 +111,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center justify-between rounded-full border border-white/15 bg-black/70 px-5 py-2.5 backdrop-blur-xl">
             <Link href="/">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="HANDYHAND" className="h-4 w-auto sm:h-5" />
+              <Image src="/logo.png" alt="HANDYHAND" width={705} height={144} className="h-4 w-auto sm:h-5" />
             </Link>
             <div className="hidden items-center gap-5 lg:flex">
               {NAV_LINKS.map((item) =>
@@ -199,11 +199,13 @@ export default function AboutPage() {
 
       {/* 히어로 */}
       <section className="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden bg-[#1d1d1f] px-6 pb-24 pt-40 text-center sm:min-h-[62vh] sm:pb-32">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/about-hero-products.jpg"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-90"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-90"
         />
         <div
           className="pointer-events-none absolute inset-0"
@@ -303,10 +305,8 @@ export default function AboutPage() {
           <h2 className="mb-6 text-3xl font-bold text-[#1d1d1f] sm:mb-8 sm:text-4xl">회사 정보</h2>
           <div className="grid gap-6 lg:grid-cols-2">
           <div className="flex h-full flex-col rounded-2xl border border-transparent bg-white p-5 sm:rounded-3xl sm:p-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <div className="mb-5 flex h-10 items-center self-start sm:h-11">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-handyhand.png" alt="핸디핸드" className="h-6 w-auto sm:h-7" />
+              <Image src="/logo-handyhand.png" alt="핸디핸드" width={655} height={220} className="h-6 w-auto sm:h-7" />
             </div>
             <p className="mb-5 text-sm leading-relaxed text-[#86868b]">
               <span className="font-medium text-[#1d1d1f]">주식회사 핸디핸드</span>는 2013년 설립된 국내 법인으로, 경기도 고양시를 거점으로 제품기획부터 설계·금형·양산까지 원스톱 제조를 담당하고 있습니다.
@@ -352,8 +352,7 @@ export default function AboutPage() {
                 </a>
               </div>
               <div className="col-span-2 mt-2 flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/kakao-qr.png" alt="핸디핸드 카카오톡 채널 QR코드" className="h-16 w-16 rounded-lg border border-black/5" />
+                <Image src="/kakao-qr.png" alt="핸디핸드 카카오톡 채널 QR코드" width={330} height={330} className="h-16 w-16 rounded-lg border border-black/5" />
                 <p className="text-xs text-[#86868b]">QR코드를 스캔하면<br className="sm:hidden" />카카오톡 채널로 바로 연결됩니다.</p>
               </div>
             </div>
@@ -373,10 +372,8 @@ export default function AboutPage() {
           </div>
 
           <div className="flex h-full flex-col rounded-2xl border border-transparent bg-white p-5 sm:rounded-3xl sm:p-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <div className="mb-5 flex h-10 items-center self-start sm:h-11">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-aim-technology.png" alt="AIM Technology" className="h-10 w-auto sm:h-11" />
+              <Image src="/logo-aim-technology.png" alt="AIM Technology" width={543} height={376} className="h-10 w-auto sm:h-11" />
             </div>
             <p className="mb-5 text-sm leading-relaxed text-[#86868b]">
               <span className="font-medium text-[#1d1d1f]">AIM Technology (HK) Co., Ltd</span>를 모기업으로 두고, 2013년 국내 법인 주식회사 핸디핸드를 설립해 한국·중국 양국에서 제품개발과 생산을 함께 운영하고 있습니다.
@@ -456,8 +453,7 @@ export default function AboutPage() {
 
       {/* 푸터 */}
       <footer className="border-t border-white/10 bg-black px-6 py-12 text-center text-xs text-white/30">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="HANDYHAND" className="mx-auto mb-4 h-5 w-auto" />
+        <Image src="/logo.png" alt="HANDYHAND" width={705} height={144} className="mx-auto mb-4 h-5 w-auto" />
         <p className="mt-1 leading-relaxed">주식회사 핸디핸드 · 대표자 최형준 · 사업자등록번호 128-87-00105</p>
         <p className="mt-1 leading-relaxed">통신판매업 신고번호 2020-고양덕양구-1900</p>
         <p className="mt-1 leading-relaxed">경기도 고양시 덕양구 삼원로63 고양아크비즈지식산업센터 F804호</p>

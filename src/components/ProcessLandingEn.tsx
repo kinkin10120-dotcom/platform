@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, Mail, ChevronDown, ArrowRight } from "lucide-react";
 import { QuoteModal } from "@/components/QuoteModal";
@@ -158,13 +159,13 @@ function ImagesBlockView({ block }: { block: ImageBlock }) {
     <div className={`grid gap-4 ${cols}`}>
       {block.items.map((item) => (
         <figure key={item.src} className="m-0">
-          <div className="overflow-hidden rounded-2xl border border-black/5 bg-[#f5f5f7] sm:rounded-3xl">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-black/5 bg-[#f5f5f7] sm:rounded-3xl">
+            <Image
               src={item.src}
               alt={item.alt}
-              loading="lazy"
-              className="aspect-[16/10] w-full object-cover"
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="object-cover"
             />
           </div>
           <figcaption className="mt-3 px-1 text-xs leading-relaxed text-[#86868b] sm:text-[13px]">
@@ -210,8 +211,7 @@ export default function ProcessLandingEn({ data }: { data: ProcessLandingData })
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center justify-between rounded-full border border-white/15 bg-black/70 px-5 py-2.5 backdrop-blur-xl">
             <Link href="/en">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="HANDYHAND" className="h-4 w-auto sm:h-5" />
+              <Image src="/logo.png" alt="HANDYHAND" width={705} height={144} className="h-4 w-auto sm:h-5" />
             </Link>
             <div className="hidden items-center gap-5 lg:flex">
               {NAV_LINKS.map((item) =>
@@ -296,8 +296,7 @@ export default function ProcessLandingEn({ data }: { data: ProcessLandingData })
 
       {/* Hero */}
       <section className="relative flex min-h-[58vh] flex-col items-center justify-center overflow-hidden bg-[#1d1d1f] px-6 pb-28 pt-40 text-center sm:min-h-[60vh] sm:pb-32">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={data.heroImage} alt={data.heroAlt ?? ""} className="absolute inset-0 h-full w-full object-cover opacity-90" />
+        <Image src={data.heroImage} alt={data.heroAlt ?? ""} fill priority sizes="100vw" className="object-cover opacity-90" />
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -492,8 +491,7 @@ export default function ProcessLandingEn({ data }: { data: ProcessLandingData })
 
       {/* Footer */}
       <footer className="border-t border-white/10 bg-black px-6 py-12 text-center text-xs text-white/30">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="HANDYHAND" className="mx-auto mb-4 h-5 w-auto" />
+        <Image src="/logo.png" alt="HANDYHAND" width={705} height={144} className="mx-auto mb-4 h-5 w-auto" />
         <p className="mt-1 leading-relaxed">
           HANDYHAND Co., Ltd. · CEO Hyungjun Choi · Business Registration No. 128-87-00105
         </p>

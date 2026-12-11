@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 
 export function PortfolioImageSlider({
   images,
@@ -25,9 +26,15 @@ export function PortfolioImageSlider({
   return (
     <div className="relative w-full aspect-square bg-[#f5f5f7] overflow-hidden">
       {images.map((src, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={src} src={src} alt={images.length > 1 ? `${alt} ${suffix} ${i + 1}` : `${alt} ${suffix}`} className={`absolute inset-0 z-10 h-full w-full object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
-          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
+        <Image
+          key={src}
+          src={src}
+          alt={images.length > 1 ? `${alt} ${suffix} ${i + 1}` : `${alt} ${suffix}`}
+          fill
+          sizes="(min-width: 1024px) 400px, 50vw"
+          className={`z-10 object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
+          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+        />
       ))}
       {images.length > 1 && (
         <div className="absolute bottom-2 left-0 right-0 z-20 flex justify-center gap-1">

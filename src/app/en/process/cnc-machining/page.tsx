@@ -145,20 +145,6 @@ const DATA: ProcessLandingData = {
         "ISO 2768-m general tolerance is ±0.2 for 6–30mm, ±0.3 for 30–120mm, ±0.5 for 120–400mm. If ±0.01mm is called out across the whole drawing, we check first whether that's over-specified — with no datums, there's no inspection pass/fail basis either.",
     },
     {
-      kind: "image",
-      eyebrow: "Chart",
-      title: "How Much Does Each Tolerance Step Raise the Quote?",
-      intro:
-        "Relative cost by tolerance grade, indexed to general tolerance = 1.0. ±0.01mm runs 1.8–2.5×, and ±0.005mm runs 3× or more.",
-      items: [
-        {
-          src: "/process-guide-cnc-tolerance.png",
-          alt: "Bar chart of relative cost increase by CNC machining tolerance grade",
-          caption: "Commercial ±0.05–0.1 is 1.0–1.2×, precision ±0.02 is 1.3–1.8×, high-precision ±0.01 is 1.8–2.5×.",
-        },
-      ],
-    },
-    {
       kind: "table",
       eyebrow: "Cost",
       title: "Why Is There Such a Gap Between a Quote for 1 and a Quote for 100?",
